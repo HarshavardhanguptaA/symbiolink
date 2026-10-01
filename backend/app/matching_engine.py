@@ -267,6 +267,7 @@ def run_matching_engine(profile: dict, db_data: dict) -> dict:
         
         candidates.append({
             "pathway_id": pathway_id,
+            "transformation": pathway.get("transformation", "Mechanical re-extrusion / blending with virgin PP"),
             "output_material": pathway_out_mat,
             "applications": out_apps,
             "component_scores": {

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-border: #000000;
+  --color-foreground: #000000;
+  --color-secondary: #000000;
+  --color-muted: #000000;
+  
+  --color-brand: #008F5A;
+  --color-brand-light: #E8F7EF;
+  --color-accent: #008F5A;
+  --color-accent-hover: #006B43;
+  
+  --color-warning: #000000;
+  --color-warning-bg: #FFFFFF;
+  --color-danger: #000000;
+  --color-danger-bg: #FFFFFF;
+  --color-success: #008F5A;
+  --color-success-bg: #E8F7EF;
+
+  --color-dark: #000000;
+  --color-dark-surface: #000000;
+  --color-dark-secondary: #000000;
+  --color-dark-border: #FFFFFF;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.card-hover {
+  transition: all 0.2s ease-in-out;
+}
+.card-hover:hover {
+  border-color: var(--color-brand);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+.react-flow__node {
+  border-radius: 2px !important;
+}
+.react-flow__pane {
+  background-color: var(--color-background);
+}
+.react-flow__controls {
+  box-shadow: none !important;
+}
+.react-flow__controls-button {
+  background-color: var(--color-background) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  fill: var(--color-foreground) !important;
+  border-radius: 2px !important;
+}

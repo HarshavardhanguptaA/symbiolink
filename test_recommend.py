@@ -28,11 +28,12 @@ def test_profile(profile, name):
     try:
         with urllib.request.urlopen(req) as response:
             result = json.loads(response.read().decode())
-            candidates = result.get('candidates', [])
+            candidates = result.get('recommendations', [])
             print(f"Candidates found: {len(candidates)}")
             for c in candidates:
                 print(f" - Candidate: {c.get('pathway_id')}, Output: {c.get('output_material')}, Validation Required: {c.get('validation_required')}")
                 print(f"   Total Score: {c.get('total_score')}")
+                print(f"   Evidence: {c.get('research_evidence')}")
     except urllib.error.HTTPError as e:
         print(f"Error: {e.code} - {e.read().decode()}")
 

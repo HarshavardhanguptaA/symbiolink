@@ -39,3 +39,12 @@ def get_recommendation(profile: RecommendationRequest):
         raise he
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/evidence")
+def get_all_evidence():
+    try:
+        evidence = read_collection("evidence_records")
+        return evidence
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
