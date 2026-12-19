@@ -26,8 +26,8 @@ invalid_profile = {
 }
 
 def check_health():
-    print("\n--- Testing GET /api/health ---")
-    req = urllib.request.Request("http://localhost:8000/api/health", method="GET")
+    print("\n--- Testing GET /health ---")
+    req = urllib.request.Request("http://localhost:8000/health", method="GET")
     try:
         with urllib.request.urlopen(req) as response:
             result = json.loads(response.read().decode())

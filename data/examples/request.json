@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "mode": "both",
+  "industry": "industry:example",
+  "waste": {
+    "revision": 1,
+    "source": {
+      "kind": "illustration",
+      "locator": "offline schema example",
+      "rights": "example only",
+      "recorded_by": "fixture",
+      "recorded_at": "2026-12-19"
+    },
+    "verification": "draft",
+    "missing": [
+      "classification",
+      "product",
+      "grade",
+      "composition",
+      "supply",
+      "form",
+      "contaminants",
+      "processing"
+    ],
+    "id": "waste:example",
+    "industry": "industry:example",
+    "family": "family:pp",
+    "properties": []
+  },
+  "context": {},
+  "origins": {
+    "waste.family": "user",
+    "waste.properties": "user"
+  },
+  "missing": [
+    "waste.classification",
+    "waste.product",
+    "waste.grade",
+    "waste.composition",
+    "waste.supply",
+    "waste.form",
+    "waste.contaminants",
+    "waste.processing",
+    "context.sector",
+    "context.processes",
+    "context.products",
+    "context.families",
+    "context.grades",
+    "context.origin",
+    "context.equipment",
+    "context.capabilities",
+    "context.internal_demands",
+    "context.receiver_demands",
+    "context.location",
+    "context.constraints"
+  ]
+}

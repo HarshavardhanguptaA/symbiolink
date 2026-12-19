@@ -1,11 +1,14 @@
 from fastapi import APIRouter, HTTPException
 from typing import List, Dict, Any
 from app.firebase import get_db
+from app.config import settings
 
 router = APIRouter()
 
 @router.post("/register")
 def register_to_network(profile: Dict[str, Any]):
+    if settings.app_env == "development":
+        raise HTTPException(status_code=403, detail="Local development is read-only")
     db = get_db()
     if not db:
         # Fallback gracefully if no DB

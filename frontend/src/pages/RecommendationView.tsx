@@ -56,6 +56,7 @@ export const RecommendationView = () => {
     const runAnalysis = async () => {
       try {
         setLoading(true);
+        setError('');
         
         if (!demandId) {
           // INTERNAL RECOVERY FLOW
@@ -111,7 +112,7 @@ export const RecommendationView = () => {
       } catch (err: any) {
         if (err.response && err.response.status === 422) {
           console.error("Validation Error:", err.response.data);
-          setError("Internal pathway data could not be loaded.");
+          setError("Check the required stream and industry fields.");
         } else if (err.response && err.response.status === 404) {
           setError("No viable recommendation found for this material stream.");
         } else {
@@ -174,10 +175,10 @@ export const RecommendationView = () => {
           <h1 className="text-2xl font-bold text-white tracking-tight">
             {demandId ? 'Potential Symbiosis Opportunity' : 'Internal Recovery Pathway'}
           </h1>
-          <p className="text-foreground font-normal text-sm font-medium mb-1">{wasteStream.name}</p>
+          <p className="text-gray-200 text-sm mb-1">{wasteStream.name}</p>
           {!demandId && (
             <p className="text-gray-300 text-xs">
-              This pathway represents reuse/recovery within the current facility rather than an inter-company exchange.
+              Static demonstration only. This example has not been evaluated for your facility.
             </p>
           )}
         </div>
@@ -215,10 +216,7 @@ export const RecommendationView = () => {
               </div>
               
               <div className="mt-6 flex flex-wrap gap-2">
-                <span className="bg-brand text-white text-[10px] uppercase font-bold px-2 py-1 rounded">Material: PASS</span>
-                <span className="bg-brand text-white text-[10px] uppercase font-bold px-2 py-1 rounded">Quantity: PASS</span>
-                <span className="bg-white text-foreground border border-border text-[10px] uppercase font-bold px-2 py-1 rounded">Processing: WARNING / VALIDATION REQUIRED</span>
-                <span className="bg-brand text-white text-[10px] uppercase font-bold px-2 py-1 rounded">Contamination: PASS</span>
+                <span>Receiver compatibility has not been evaluated. Engineering and material validation required.</span>
               </div>
             </div>
           )}
@@ -234,18 +232,18 @@ export const RecommendationView = () => {
                  <div className="space-y-4 text-sm mb-6">
                    <div>
                      <span className="font-bold text-secondary uppercase tracking-widest text-[10px] block mb-1">Transformation</span>
-                     <div className="font-medium text-foreground">{rec.transformation || 'Mechanical re-extrusion / blending with virgin PP'}</div>
+                     <div className="font-medium text-foreground">{rec.transformation || 'Not supplied'}</div>
                    </div>
                    <div>
                      <span className="font-bold text-secondary uppercase tracking-widest text-[10px] block mb-1">Output</span>
-                     <div className="font-medium text-foreground">{rec.output_material || 'Recycled PP'}</div>
+                     <div className="font-medium text-foreground">{rec.output_material || 'Not supplied'}</div>
                    </div>
                    <div>
                      <span className="font-bold text-secondary uppercase tracking-widest text-[10px] block mb-1">Receiver Application</span>
                      <div className="font-medium text-foreground">
                        {rec.applications && rec.applications.length > 0 
                          ? rec.applications.map((a: any) => a.category || a.application_name).join(', ') 
-                         : 'Non-structural automotive components'}
+                         : 'No application supplied'}
                      </div>
                    </div>
                  </div>
@@ -253,11 +251,11 @@ export const RecommendationView = () => {
                  <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-border">
                    <div className="flex-1 bg-surface p-4 rounded-sm border border-border text-center">
                      <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Yield</div>
-                     <div className="text-xl font-bold text-foreground">{rec.estimated_yield || '85-92%'}</div>
+                     <div className="text-xl font-bold text-foreground">{rec.estimated_yield || 'Not supplied'}</div>
                    </div>
                    <div className="flex-1 bg-surface p-4 rounded-sm border border-border text-center">
                      <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Maturity</div>
-                     <div className="text-xl font-bold text-foreground">{rec.technology_maturity || 'High (TRL 8-9)'}</div>
+                     <div className="text-xl font-bold text-foreground">{rec.technology_maturity || 'Not supplied'}</div>
                    </div>
                  </div>
               </div>
@@ -296,7 +294,7 @@ export const RecommendationView = () => {
                        </div>
                      ))}
                      <div className="bg-white border-2 border-brand p-4 rounded-sm mt-4">
-                        <p className="text-xs font-bold text-foreground mb-2">Stored research evidence supports the underlying {wasteStream.material} transformation and relevant application considerations.</p>
+                        <p className="text-xs font-bold text-foreground mb-2">Review the cited source for applicability to this {wasteStream.material} stream.</p>
                         <p className="text-xs font-bold text-secondary">This evidence does not by itself validate the specific supplier-to-receiver exchange. Facility-specific validation is required before implementation.</p>
                      </div>
                    </div>
@@ -315,7 +313,8 @@ export const RecommendationView = () => {
               <div className="bg-white border border-border rounded-sm p-6">
                 <h3 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-6">Execution Constraints</h3>
                 <div className="space-y-3">
-                  {rec.constraints.map((c: string, i: number) => (
+                  {!rec.constraints?.length && <p>Constraints unavailable. Engineering review required.</p>}
+                  {(rec.constraints ?? []).map((c: string, i: number) => (
                     <div key={i} className="flex items-start gap-3 bg-surface p-3 rounded border border-border">
                       <span className="text-warning mt-0.5">⚠</span>
                       <p className="text-xs font-medium text-foreground leading-relaxed">{c}</p>

@@ -8,7 +8,7 @@ import { generateId } from '../utils/id';
 export const Onboarding = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const navigate = useNavigate();
-  const { profile, updateProfile, loadDemo, publishToNetwork } = useProfile();
+  const { profile, updateProfile, loadDemo } = useProfile();
   const [inlineErrors, setInlineErrors] = useState<Record<string, string>>({});
   const [showAdvanced, setShowAdvanced] = useState<Record<string, boolean>>({});
 
@@ -94,8 +94,8 @@ export const Onboarding = () => {
     setCurrentStep(s => s + 1);
   };
 
-  const handleFinish = async () => {
-    await publishToNetwork();
+  const handleFinish = () => {
+    // Save through ProfileContext only. Network publication requires separate consent.
     navigate('/app');
   };
 

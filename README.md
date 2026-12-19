@@ -1,152 +1,36 @@
 # SymbioLink
 
-**Evidence-based Industrial Symbiosis Decision-Support Platform for MSMEs**
+SymbioLink helps manufacturing MSMEs investigate internal recovery and external uses for post-industrial waste. The first scope covers plastic processing. Engineering and material validation are required before implementation.
 
-> Hackathon MVP — Phase 1 Data Layer
+**Prototype only. Use isolated demo data.** Onboarding saves locally. Development mode blocks network registration. Internal PP recommendations contain hardcoded claims. External results do not verify the selected receiver. See [release blockers](docs/SECURITY_AND_PRIVACY.md) before running the app.
 
----
+## Current system
 
-## Project Overview
+- frontend/ contains the React, TypeScript, Vite and Tailwind interface with browser profile storage.
+- backend/app/ serves FastAPI recommendation, evidence and network endpoints over Firebase Admin and Firestore. Matching uses heuristic scores and stored demo evidence. The OpenAlex, BM25, BGE and Ollama/Qwen research pipeline is separate.
+- data/seed/ contains historical Firestore scripts. Do not run these as setup. Preserve original process documents, including injection_molding and extrusion. Keep indian_plastic_waste statistics separate from process evidence.
+- [Phase 1 contracts](data/README.md) are offline Pydantic models and examples. The active API still accepts the legacy six-field request.
 
-SymbioLink helps Micro, Small & Medium Enterprises (MSMEs) in plastic
-manufacturing identify evidence-backed industrial symbiosis pathways for
-their post-industrial waste streams.
+## Documentation
 
-The system guides users from:
+Start with the [project blueprint and full document index](docs/PROJECT_BLUEPRINT.md). Review the [audit](docs/REPOSITORY_AUDIT.md), [workflows](docs/USER_WORKFLOWS.md), [dataset](docs/DATASET_ARCHITECTURE.md), [decision pipeline](docs/AI_ARCHITECTURE.md), [roadmap](docs/DEVELOPMENT_ROADMAP.md) and [verification results](docs/VERIFICATION.md). Contributors should read [AGENTS.md](AGENTS.md).
 
-```
-MSME Input → Manufacturing Context → Evidence Retrieval →
-Evidence Extraction → Compatibility Rules → Ranked Pathway →
-Explainable Recommendation
-```
+## Local checks
 
----
+Use Python 3.11 with Pydantic 2.7+ and Node 24 as a starting point. From the root, run each group separately. The normalizer script prints its own summary even on failure.
 
-## Firebase Project
+~~~sh
+python -m unittest discover -s data/validation
+python test_normalizer.py
+cd backend
+python -m unittest app.services.test_query_generator
+~~~
 
-- **Project ID:** `symbiolink-ef050`
-- **Display Name:** SymbioLink
-- **Firestore Database:** Default `(default)`
+~~~sh
+cd frontend
+npm install
+npm run lint
+npm run build
+~~~
 
----
-
-## Firestore Collections
-
-### Existing (seed data — DO NOT MODIFY)
-
-| Collection | Documents |
-|---|---|
-| `indian_plastic_waste` | `cpcb_2021_22`, `karnataka`, `telangana`, `tamil_nadu` |
-| `plastic_process_knowledge` | `injection_molding`, `extrusion` |
-
-### Created by Phase 1 seed script
-
-| Collection | Documents |
-|---|---|
-| `plastic_process_knowledge` | `injection_molding_v2`, `extrusion_v2`, `blow_molding`, `film_blowing`, `extrusion_compounding` |
-
-**Note:** Original `injection_molding` and `extrusion` documents preserved unchanged.
-New schema introduced as `_v2` versions.
-
----
-
-## Repository Structure
-
-```
-Symbiolink/
-├── firebase.json               # Firebase project config
-├── .firebaserc                 # Project alias (symbiolink-ef050)
-├── firestore.rules             # Firestore security rules
-├── firestore.indexes.json      # Composite indexes (empty for MVP)
-├── .gitignore
-├── .env.example                # Environment variable template
-├── README.md
-│
-├── data/
-│   └── seed/
-│       └── seed_plastic_processes.py   # Firestore seed script
-│
-├── backend/                    # FastAPI backend (Phase 2)
-│   ├── requirements.txt
-│   └── app/
-│       ├── config.py
-│       └── firebase.py
-│
-└── tests/                      # Test suite (Phase 2)
-```
-
----
-
-## Setup
-
-### 1. Firebase Service Account
-
-Download a service account key from Firebase Console:
-
-> Firebase Console → Project Settings → Service Accounts →
-> Generate new private key
-
-Save it as `serviceAccountKey.json` in the project root.
-**Never commit this file.** It is gitignored.
-
-### 2. Environment Variables
-
-```bash
-cp .env.example .env
-# Edit .env with your values
-```
-
-### 3. Seed Firestore (run once)
-
-```bash
-cd data/seed
-python seed_plastic_processes.py
-```
-
-The seed script is idempotent — it skips documents that already exist.
-
----
-
-## Data Sources
-
-| Source | Type | Used For |
-|---|---|---|
-| Barbosa et al. (2017). *Analysis of Impact and Tensile Properties of Recycled Polypropylene.* IJME. DOI: [10.5923/j.ijme.20170706.03](https://doi.org/10.5923/j.ijme.20170706.03) | Peer-reviewed | PP regrind mechanical properties |
-| Industry technical literature (equipment suppliers, process documentation) | Industry technical | Waste stream categories, recovery methods, process conditions |
-| CPCB Annual Report 2022-23 | Government report | Indian plastic waste statistics (`indian_plastic_waste` collection) |
-
-**Evidence rules:**
-- No numerical values fabricated without a declared source.
-- Fields not supported by evidence are `null`.
-- Source quality is declared per field where relevant.
-
----
-
-## Important Distinctions
-
-| Collection | Data Type | Source |
-|---|---|---|
-| `indian_plastic_waste` | Indian national/state plastic waste statistics | CPCB Annual Report 2022-23 |
-| `plastic_process_knowledge` | Manufacturing process & recovery knowledge | Scientific literature + industry technical |
-
-These are **different data types** and should never be labelled interchangeably.
-
----
-
-## Validation Requirement
-
-All recommendations generated by this system must include:
-- Supporting evidence with source reference
-- Constraints
-- `validation_required: true`
-- Language: *"Potential pathway identified from available evidence. Engineering/material validation required before implementation."*
-
----
-
-## Phase Roadmap
-
-- [x] **Phase 1** — Firebase data layer (current)
-- [ ] Phase 2 — FastAPI backend + context profiler
-- [ ] Phase 3 — Literature retrieval (OpenAlex + BM25 + embeddings)
-- [ ] Phase 4 — Compatibility engine + ranking
-- [ ] Phase 5 — React frontend
+For isolated integration install backend/requirements.txt in a virtual environment. Review the root and frontend environment templates. Configure a disposable Firebase project with isolated credentials outside source control and verify the target before startup. Never rely on shared CLI credentials. From backend run python -m uvicorn app.main:app on port 8000. From frontend run npm run dev. Vite proxies /api to the local server. Health is GET /health on the backend. Live research scripts require separate model or network access.

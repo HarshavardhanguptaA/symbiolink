@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "dataset_version": "illustration",
+  "algorithm_version": "contract-only",
+  "outcome": "insufficient_data",
+  "recommendations": [],
+  "missing": [
+    "waste.classification",
+    "waste.product",
+    "waste.grade",
+    "waste.composition",
+    "waste.supply",
+    "waste.form",
+    "waste.contaminants",
+    "waste.processing",
+    "context.sector",
+    "context.processes",
+    "context.products",
+    "context.families",
+    "context.grades",
+    "context.origin",
+    "context.equipment",
+    "context.capabilities",
+    "context.internal_demands",
+    "context.receiver_demands",
+    "context.location",
+    "context.constraints"
+  ],
+  "reason": "Stream characterization incomplete",
+  "next_action": "Identify the origin and grade.",
+  "notice": "Engineering and material validation required before implementation."
+}

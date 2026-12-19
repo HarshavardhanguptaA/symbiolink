@@ -3,9 +3,9 @@ import json
 
 base_url = "http://127.0.0.1:8000/api"
 
-print("--- Testing /api/health ---")
+print("--- Testing /health ---")
 try:
-    r = requests.get(f"{base_url}/health")
+    r = requests.get("http://127.0.0.1:8000/health")
     print(r.status_code, r.text)
 except Exception as e:
     print(e)
@@ -22,7 +22,7 @@ payload_pp = {
 try:
     r = requests.post(f"{base_url}/recommend", json=payload_pp)
     print(r.status_code)
-    res = r.json()
+    res = r.json().get("deterministic_match", {})
     print("Candidates found:", len(res.get("candidates", [])))
     print("Excluded pathways:", len(res.get("excluded_pathways", [])))
 except Exception as e:
@@ -34,7 +34,7 @@ payload_pet["material"] = "PET"
 try:
     r = requests.post(f"{base_url}/recommend", json=payload_pet)
     print(r.status_code)
-    res = r.json()
+    res = r.json().get("deterministic_match", {})
     excluded = res.get("excluded_pathways", [])
     print("Excluded pathways:", len(excluded))
     pet_excluded = [e for e in excluded if "PET" in e.get("reason", "")]

@@ -1,7 +1,18 @@
 # SymbioLink — Environment
 .env
+.env.*
+!.env.example
 serviceAccountKey.json
+serviceAccount*.json
+service-account*.json
+*-firebase-adminsdk-*.json
+firebase-tools.json
+application_default_credentials.json
+credentials.json
 *.json.key
+*.pem
+*.p12
+*.pfx
 
 # Python
 __pycache__/
@@ -27,6 +38,10 @@ ENV/
 
 # Testing
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.vite/
 htmlcov/
 .coverage
 coverage.xml
@@ -34,6 +49,12 @@ coverage.xml
 # Logs
 *.log
 logs/
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+/temp/
 
 # OS
 .DS_Store

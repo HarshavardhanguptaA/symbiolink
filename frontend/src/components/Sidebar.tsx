@@ -20,6 +20,16 @@ export const Sidebar = () => {
   const isSettingsActive = location.pathname === '/app/settings';
 
   return (
+    <>
+    <nav aria-label="Workspace" className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-border">
+      <span className="font-bold">SymbioLink</span>
+      <select aria-label="Go to page" className="max-w-[60%] border rounded p-2"
+        value={location.pathname} onChange={e => navigate(e.target.value)}>
+        {navItems.map(item => <option key={item.path} value={item.path}>{item.name}</option>)}
+        {location.pathname === '/app/recommendation' && <option value="/app/recommendation" disabled>Recommendation</option>}
+        <option value="/app/settings">Settings</option>
+      </select>
+    </nav>
     <aside className="w-64 border-r border-dark-border bg-dark hidden lg:flex flex-col h-screen fixed top-0 left-0">
       <div className="h-16 flex items-center px-6 border-b border-dark-border">
         <Layers className="w-6 h-6 text-brand mr-3" />
@@ -65,5 +75,6 @@ export const Sidebar = () => {
         </div>
       </div>
     </aside>
+    </>
   );
 };

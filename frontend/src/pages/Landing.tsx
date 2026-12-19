@@ -20,8 +20,8 @@ export const Landing = () => {
           <span className="font-bold text-xl tracking-tight text-foreground">SymbioLink</span>
         </div>
         <div className="flex items-center gap-8">
-          <button className="text-sm font-medium text-secondary hover:text-foreground transition-colors">How it works</button>
-          <button className="text-sm font-medium text-secondary hover:text-foreground transition-colors">Platform</button>
+          <a href="#how-it-works" className="text-sm font-medium text-secondary hover:text-foreground transition-colors">How it works</a>
+          <button onClick={() => navigate('/app')} className="text-sm font-medium text-secondary hover:text-foreground transition-colors">Platform</button>
           <button onClick={() => navigate('/onboarding')} className="bg-brand text-white px-5 py-2.5 rounded-sm text-sm font-bold hover:bg-brand/90 transition-colors">
             Get Started
           </button>
@@ -54,7 +54,7 @@ export const Landing = () => {
         </div>
 
         <div className="w-full mt-32 animate-in fade-in duration-1000 delay-500 max-w-[1200px] text-left">
-          <h3 className="text-[13px] font-bold text-foreground uppercase tracking-widest mb-12">HOW SYMBIOLINK WORKS</h3>
+          <h3 id="how-it-works" className="text-[13px] font-bold text-foreground uppercase tracking-widest mb-12">HOW SYMBIOLINK WORKS</h3>
           
           <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
             {stages.map((st, i) => (

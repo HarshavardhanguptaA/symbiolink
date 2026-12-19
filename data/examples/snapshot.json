@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "dataset_version": "illustration",
+  "records": [
+    {
+      "revision": 1,
+      "source": {
+        "kind": "illustration",
+        "locator": "offline schema example",
+        "rights": "example only",
+        "recorded_by": "fixture",
+        "recorded_at": "2026-12-19"
+      },
+      "verification": "draft",
+      "missing": [],
+      "id": "family:pp",
+      "name": "Polypropylene",
+      "aliases": [
+        "PP"
+      ]
+    },
+    {
+      "revision": 1,
+      "source": {
+        "kind": "illustration",
+        "locator": "offline schema example",
+        "rights": "example only",
+        "recorded_by": "fixture",
+        "recorded_at": "2026-12-19"
+      },
+      "verification": "draft",
+      "missing": [],
+      "id": "grade:example",
+      "designation": "ILLUSTRATION ONLY",
+      "family": "family:pp"
+    }
+  ]
+}
