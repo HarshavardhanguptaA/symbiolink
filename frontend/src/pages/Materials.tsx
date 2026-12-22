@@ -12,7 +12,6 @@ export const Materials = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
-  const totalMat = profile.raw_materials.reduce((acc, m) => acc + (m.quantity || 0), 0);
 
   const handleEdit = (mat: RawMaterial) => {
     setEditingId(mat.id);
@@ -66,8 +65,9 @@ export const Materials = () => {
     <div className="space-y-8 animate-in fade-in duration-500 max-w-6xl">
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-3xl font-bold text-foreground tracking-tight">Materials</h1>
-          <p className="text-secondary mt-1 text-sm font-medium">{profile.raw_materials.length} materials · {totalMat} kg/mo total consumption</p>
+          <span className="kicker">My industry</span>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Raw materials</h1>
+          <p className="text-secondary mt-1 text-sm font-medium">{profile.raw_materials.length} materials in inventory</p>
         </div>
         <button onClick={startNew} className="bg-brand text-white px-4 py-2 rounded-sm text-sm font-bold hover:bg-brand/90 transition-colors">+ Add Material</button>
       </div>
@@ -101,7 +101,7 @@ export const Materials = () => {
                       {errors.quantity && <div className="text-danger text-xs mt-1">{errors.quantity}</div>}
                     </td>
                     <td className="p-4">
-                      <select value={draft.source_type} onChange={e => setDraft({...draft, source_type: e.target.value})} className="border border-border rounded p-1.5 text-sm">
+                      <select aria-label="source type" value={draft.source_type} onChange={e => setDraft({...draft, source_type: e.target.value})} className="border border-border rounded p-1.5 text-sm">
                         <option>Virgin</option><option>Recycled</option><option>Mixed</option>
                       </select>
                     </td>
@@ -158,7 +158,7 @@ export const Materials = () => {
                   {errors.quantity && <div className="text-danger text-xs mt-1">{errors.quantity}</div>}
                 </td>
                 <td className="p-4">
-                  <select value={draft.source_type} onChange={e => setDraft({...draft, source_type: e.target.value})} className="border border-border rounded p-1.5 text-sm">
+                  <select aria-label="source type" value={draft.source_type} onChange={e => setDraft({...draft, source_type: e.target.value})} className="border border-border rounded p-1.5 text-sm">
                     <option>Virgin</option><option>Recycled</option><option>Mixed</option>
                   </select>
                 </td>

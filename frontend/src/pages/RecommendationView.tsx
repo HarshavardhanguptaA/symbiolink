@@ -67,9 +67,7 @@ export const RecommendationView = () => {
               transformation: 'Mechanical re-extrusion / blending with virgin PP',
               output_material: 'PP Regrind / Blended PP',
               applications: [{ category: 'Non-structural automotive components' }, { category: 'Industrial storage crates' }],
-              constraints: ['Requires strict separation from other polymers', 'May need blending with up to 30% virgin PP for structural integrity'],
-              estimated_yield: '85-92%',
-              technology_maturity: 'High (TRL 8-9)',
+              constraints: ['Requires strict separation from other polymers', 'Blend composition requires material testing'],
               evidence_resolution: 'stored_demo',
               research_evidence: [{
                 evidence_status: 'stored_demo',
@@ -168,7 +166,7 @@ export const RecommendationView = () => {
   return (
     <div className="space-y-6 animate-in fade-in duration-500 pb-12">
       <div className="bg-dark text-white p-8 -mx-8 -mt-8 mb-8 border-b border-dark-border"><div className="flex items-center gap-4 max-w-5xl mx-auto">
-        <button onClick={() => navigate('/app/opportunities')} className="text-secondary hover:text-white transition-colors">
+        <button aria-label="Return to opportunities" onClick={() => navigate('/app/opportunities')} className="text-white hover:text-white transition-colors">
            <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
@@ -189,7 +187,7 @@ export const RecommendationView = () => {
            <div className="w-16 h-16 bg-surface rounded-full flex items-center justify-center mx-auto mb-4">
              <Factory className="w-8 h-8 text-secondary" />
            </div>
-           <h2 className="text-xl font-bold text-foreground mb-2">Pathway Analysis Complete</h2>
+           <h2 className="text-xl font-bold text-foreground mb-2">Pathway unavailable</h2>
            <p className="text-secondary text-sm mb-6 max-w-md mx-auto">{error}</p>
            <button onClick={() => navigate('/app/opportunities')} className="bg-brand text-white px-6 py-2 rounded-sm font-bold text-sm hover:bg-brand/90 transition-colors">Return to Exchange</button>
         </div>
@@ -227,7 +225,7 @@ export const RecommendationView = () => {
             <div className="lg:col-span-2 space-y-6">
               
               <div className="bg-white border border-border rounded-sm p-6">
-                 <h2 className="text-2xl font-bold text-foreground leading-tight mb-6">Material Valorization Pathway</h2>
+                 <small>Pathway overview</small><h2 className="display">Material recovery</h2><p className="mb-4">{wasteStream.material} · {wasteStream.source_process} → {rec.output_material || "Output unspecified"}</p>
                  
                  <div className="space-y-4 text-sm mb-6">
                    <div>
@@ -341,7 +339,7 @@ export const RecommendationView = () => {
                         <div className="bg-brand-light text-brand text-[10px] uppercase font-bold tracking-widest px-3 py-1.5 rounded text-center mb-2">SIMULATED DEMO FEEDBACK</div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Decision *</label>
-                          <select value={feedback.decision} onChange={e=>setFeedback({...feedback, decision: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Decision *" value={feedback.decision} onChange={e=>setFeedback({...feedback, decision: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
                             <option>Interested</option>
                             <option>Needs Technical Validation</option>
                             <option>Not Suitable</option>
@@ -349,11 +347,11 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Expected Acceptance Qty (kg/mo)</label>
-                          <input type="number" value={feedback.expected_quantity} onChange={e=>setFeedback({...feedback, expected_quantity: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white" />
+                          <input aria-label="Expected Acceptance Qty (kg/mo)" type="number" value={feedback.expected_quantity} onChange={e=>setFeedback({...feedback, expected_quantity: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white" />
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Validation Outcome</label>
-                          <select value={feedback.validation_outcome} onChange={e=>setFeedback({...feedback, validation_outcome: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Validation Outcome" value={feedback.validation_outcome} onChange={e=>setFeedback({...feedback, validation_outcome: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
                             <option>Not Tested</option>
                             <option>Lab Tested</option>
                             <option>Pilot Testing Required</option>
@@ -362,7 +360,7 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Evidence Usefulness</label>
-                          <select value={feedback.evidence_usefulness} onChange={e=>setFeedback({...feedback, evidence_usefulness: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Evidence Usefulness" value={feedback.evidence_usefulness} onChange={e=>setFeedback({...feedback, evidence_usefulness: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
                             <option>Very Useful</option>
                             <option>Useful</option>
                             <option>Limited</option>
@@ -371,7 +369,7 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Main Concern</label>
-                          <select value={feedback.main_concern} onChange={e=>setFeedback({...feedback, main_concern: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Main Concern" value={feedback.main_concern} onChange={e=>setFeedback({...feedback, main_concern: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
                             <option>Material Quality</option>
                             <option>Contamination</option>
                             <option>Processing Cost</option>
@@ -383,7 +381,7 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Comments</label>
-                          <textarea value={feedback.comments} onChange={e=>setFeedback({...feedback, comments: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white h-20 resize-none"></textarea>
+                          <textarea aria-label="Comments" value={feedback.comments} onChange={e=>setFeedback({...feedback, comments: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white h-20 resize-none"></textarea>
                         </div>
                         <div className="flex gap-2">
                            <button onClick={loadDemoFeedback} className="flex-1 bg-surface border border-border text-secondary text-xs font-bold py-2 rounded hover:text-white">Load Demo</button>

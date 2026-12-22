@@ -77,17 +77,17 @@ export const WasteStreams = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="col-span-2">
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Waste Name</label>
-                <input value={draft.name} onChange={e => setDraft({...draft, name: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Waste Name" value={draft.name} onChange={e => setDraft({...draft, name: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
                 {errors.name && <div className="text-danger text-xs mt-1">{errors.name}</div>}
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Quantity (kg/mo)</label>
-                <input type="number" value={draft.quantity || ''} onChange={e => setDraft({...draft, quantity: Number(e.target.value)})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Quantity (kg/mo)" type="number" value={draft.quantity || ''} onChange={e => setDraft({...draft, quantity: Number(e.target.value)})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
                 {errors.quantity && <div className="text-danger text-xs mt-1">{errors.quantity}</div>}
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Processing Status</label>
-                <select value={draft.processing_status} onChange={e => setDraft({...draft, processing_status: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm font-bold text-foreground">
+                <select aria-label="Processing Status" value={draft.processing_status} onChange={e => setDraft({...draft, processing_status: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm font-bold text-foreground">
                   <option value="UNPROCESSED">UNPROCESSED</option>
                   <option value="PARTIALLY PROCESSED">PARTIALLY PROCESSED</option>
                   <option value="PROCESSED">PROCESSED</option>
@@ -95,18 +95,18 @@ export const WasteStreams = () => {
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Material</label>
-                <input value={draft.material} onChange={e => setDraft({...draft, material: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Material" value={draft.material} onChange={e => setDraft({...draft, material: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Source Process</label>
-                <input value={draft.source_process} onChange={e => setDraft({...draft, source_process: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Source Process" value={draft.source_process} onChange={e => setDraft({...draft, source_process: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
               </div>
             </div>
 
             {draft.processing_status !== 'UNPROCESSED' && (
               <div className="bg-white p-4 rounded border border-border">
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Processing Operations (comma separated)</label>
-                <input value={draft.processing_operations.join(', ')} onChange={e => setDraft({...draft, processing_operations: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)})} className="w-full bg-surface border border-border rounded p-2 text-sm" placeholder="e.g. Sorting, Washing" />
+                <input aria-label="Processing Operations (comma separated)" value={draft.processing_operations.join(', ')} onChange={e => setDraft({...draft, processing_operations: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)})} className="w-full bg-surface border border-border rounded p-2 text-sm" placeholder="e.g. Sorting, Washing" />
               </div>
             )}
 
@@ -118,15 +118,15 @@ export const WasteStreams = () => {
                 <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 border border-border rounded bg-white">
                   <div>
                     <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Contamination</label>
-                    <select value={draft.contamination} onChange={e => setDraft({...draft, contamination: e.target.value})} className="w-full border border-border rounded p-2 text-sm"><option>Low</option><option>Medium</option><option>High</option></select>
+                    <select aria-label="Contamination" value={draft.contamination} onChange={e => setDraft({...draft, contamination: e.target.value})} className="w-full border border-border rounded p-2 text-sm"><option>Low</option><option>Medium</option><option>High</option></select>
                   </div>
                   <div>
                     <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Mixed Material</label>
-                    <select value={draft.mixed_material} onChange={e => setDraft({...draft, mixed_material: e.target.value})} className="w-full border border-border rounded p-2 text-sm"><option>No</option><option>Yes</option></select>
+                    <select aria-label="Mixed Material" value={draft.mixed_material} onChange={e => setDraft({...draft, mixed_material: e.target.value})} className="w-full border border-border rounded p-2 text-sm"><option>No</option><option>Yes</option></select>
                   </div>
                   <div className="col-span-2">
                     <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Current Recovery Method</label>
-                    <input value={draft.current_recovery} onChange={e => setDraft({...draft, current_recovery: e.target.value})} className="w-full border border-border rounded p-2 text-sm" />
+                    <input aria-label="Current Recovery Method" value={draft.current_recovery} onChange={e => setDraft({...draft, current_recovery: e.target.value})} className="w-full border border-border rounded p-2 text-sm" />
                   </div>
                 </div>
               )}
@@ -146,6 +146,7 @@ export const WasteStreams = () => {
     <div className="space-y-8 animate-in fade-in duration-500 max-w-[1400px]">
       <div className="flex justify-between items-end">
         <div>
+          <span className="kicker">My industry</span>
           <h1 className="text-3xl font-bold text-foreground tracking-tight">Waste Streams</h1>
           <p className="text-secondary mt-1 text-sm font-medium">{profile.waste_streams.length} streams · {totalWaste} kg/mo total waste</p>
         </div>
@@ -168,7 +169,7 @@ export const WasteStreams = () => {
               if (editingId === ws.id) return renderEditForm();
               return (
                 <tr key={ws.id} className="hover:bg-surface transition-colors">
-                  <td className="p-4 font-bold text-foreground">{ws.name}</td>
+                  <td className="p-4 font-bold text-foreground">{ws.name}<div className="text-xs text-secondary">{ws.physical_form || "Unknown form"} · Contamination: {ws.contamination || "Unknown"}</div></td>
                   <td className="p-4 text-secondary">
                     <div>{ws.source_process}</div>
                     <div className="text-xs font-medium text-foreground">{ws.material}</div>

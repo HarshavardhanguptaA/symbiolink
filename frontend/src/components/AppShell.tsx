@@ -1,15 +1,19 @@
-import { Outlet } from 'react-router-dom';
-import { Sidebar } from './Sidebar';
-
-export const AppShell = () => {
+import { Outlet, useLocation } from "react-router-dom";
+import { Sidebar } from "./Sidebar";
+export function AppShell() {
+  const { pathname, search } = useLocation();
   return (
-    <div className="min-h-screen bg-surface text-foreground font-sans">
+    <div className="desk">
+      <a href="#workspace-main" className="skip">
+        Skip to content
+      </a>
       <Sidebar />
-      <div className="lg:ml-64 flex flex-col min-h-screen">
-        <main className="flex-1 p-6 md:p-10 max-w-[1400px] w-full mx-auto">
-          <Outlet />
-        </main>
-      </div>
+      <main className="work" id="workspace-main" tabIndex={-1}>
+        <div className="folio">
+          SymbioLink <span>/</span> Workspace
+        </div>
+        <Outlet key={pathname + search} />
+      </main>
     </div>
   );
-};
+}

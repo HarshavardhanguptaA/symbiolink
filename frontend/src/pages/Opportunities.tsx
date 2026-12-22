@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { ArrowRight, Globe } from 'lucide-react';
 import { useProfile } from '../context/ProfileContext';
 
 export const Opportunities = () => {
   const { profile } = useProfile();
+  const [params]=useSearchParams();
+  const mode=params.get("mode");
+  const [networkState,setNetworkState]=useState("loading");
   const navigate = useNavigate();
   const [networkDemands, setNetworkDemands] = useState<any[]>([]);
   
@@ -14,9 +17,9 @@ export const Opportunities = () => {
 
   useEffect(() => {
     fetch('/api/network/demands')
-      .then(res => res.json())
-      .then(data => setNetworkDemands(data))
-      .catch(err => console.error("Could not load network demands", err));
+      .then(res => { if(!res.ok) throw Error(); return res.json(); })
+      .then(data => {if(!Array.isArray(data))throw Error(); setNetworkDemands(data);setNetworkState("ready")})
+      .catch(() => setNetworkState("error"));
   }, []);
 
   const analyze = (id: string, network_demand_id?: string) => {
@@ -78,12 +81,11 @@ export const Opportunities = () => {
   
   let networkFacilityCount = networkDemands.length;
   let networkDemandCount = networkDemands.reduce((acc, f) => acc + (f.material_demands?.length || 0), 0);
-  let totalCandidatesCount = 0;
+  const groups = profile.waste_streams.map(ws => ({ws, candidates: getNetworkCandidates(ws)}));
+  const totalCandidatesCount = groups.reduce((count,g)=>count+g.candidates.length,0);
   
   const renderCandidates = () => {
-    return profile.waste_streams.map(ws => {
-      const candidates = getNetworkCandidates(ws);
-      totalCandidatesCount += candidates.length;
+    return groups.map(({ws,candidates}) => {
       if (candidates.length === 0) return null;
       
       return (
@@ -109,13 +111,13 @@ export const Opportunities = () => {
                      <div className="text-base font-bold text-foreground">{cand.facility.company_name}</div>
                      <div className="text-xs text-secondary mb-2">{cand.facility.city}, {cand.facility.state} | {cand.facility.industry_sector}</div>
                      <div className="flex gap-2 flex-wrap">
-                        <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.materialMatch==='PASS'?'bg-white text-brand border border-brand':'bg-white text-foreground border border-border'}`}>Material: {cand.materialMatch}</span>
+                        <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.materialMatch==='PASS'?'bg-white text-brand border border-brand':'bg-white text-foreground border border-border'}`}>Material name overlap</span>
                         <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.quantityMatch==='PASS'?'bg-white text-brand border border-brand':'bg-white text-foreground border border-border'}`}>Qty: {cand.quantityMatch} ({cand.coverage}%)</span>
                      </div>
                    </div>
                    <div className="text-right">
                       <div className="text-sm font-bold text-foreground">{cand.demand.material}</div>
-                      <div className="text-xs text-secondary mb-3">Needs: {cand.demand.required_quantity_min} - {cand.demand.required_quantity_max} kg/mo</div>
+                      <div className="text-xs text-secondary mb-3">Requested: {cand.demand.required_quantity_min} – {cand.demand.required_quantity_max} {cand.demand.unit} · {cand.demand.acceptable_forms?.join(", ")}</div>
                       <button onClick={() => analyze(ws.id, cand.demand.id)} className="bg-brand text-white px-4 py-2 rounded text-xs font-bold hover:bg-brand/90 transition-colors flex items-center justify-end w-full">
                         Analyze Opportunity <ArrowRight className="w-3.5 h-3.5 ml-1"/>
                       </button>
@@ -133,11 +135,12 @@ export const Opportunities = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500 max-w-5xl">
       <div>
-        <h1 className="text-3xl font-bold text-foreground tracking-tight">Industrial Symbiosis Exchange</h1>
-        <p className="text-secondary mt-1 text-sm font-medium">Discover valorization pathways and network exchange opportunities.</p>
+        <h1 className="text-3xl font-bold text-foreground tracking-tight">{mode==="internal"?"Internal recovery":mode==="external"?"Industrial symbiosis":"AI recommendations"}</h1>
+        <p className="text-secondary mt-1 text-sm font-medium">Select a waste stream to inspect a demonstration pathway or a potential receiver. Matches require engineering review.</p>
       </div>
       
-      {/* NETWORK OVERVIEW DASHBOARD */}
+      <nav className="actions" aria-label="Analysis views"><Link className="textlink" to="?mode=internal">Internal recovery →</Link><Link className="textlink" to="?mode=external">Industrial symbiosis →</Link></nav>
+      {networkState==="error" && <p role="alert">Network demands are unavailable.</p>}{networkState==="loading" && <p role="status">Loading network demands…</p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white border border-border p-6 rounded-none">
           <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Demo Facilities</div>
@@ -159,7 +162,7 @@ export const Opportunities = () => {
 
       <div className="space-y-12">
         {/* NETWORK OPPORTUNITIES */}
-        <div>
+        <div hidden={mode==="internal"}>
            <div className="flex items-center gap-2 mb-4">
               <Globe className="w-5 h-5 text-brand" />
               <h2 className="text-lg font-bold text-foreground">DEMO NETWORK OPPORTUNITIES</h2>
@@ -168,7 +171,7 @@ export const Opportunities = () => {
            <div className="flex gap-4 mb-6 bg-surface p-4 rounded-sm border border-border">
              <div className="flex-1">
                <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Material</label>
-               <select value={filterMaterial} onChange={e => setFilterMaterial(e.target.value)} className="w-full bg-white border border-border rounded p-2 text-sm">
+               <select aria-label="Material" value={filterMaterial} onChange={e => setFilterMaterial(e.target.value)} className="w-full bg-white border border-border rounded p-2 text-sm">
                  <option value="">All Materials</option>
                  <option value="PP">PP</option><option value="HDPE">HDPE</option><option value="LDPE">LDPE</option>
                  <option value="PET">PET</option><option value="PVC">PVC</option><option value="ABS">ABS</option>
@@ -176,7 +179,7 @@ export const Opportunities = () => {
              </div>
              <div className="flex-1">
                <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Industry</label>
-               <select value={filterIndustry} onChange={e => setFilterIndustry(e.target.value)} className="w-full bg-white border border-border rounded p-2 text-sm">
+               <select aria-label="Industry" value={filterIndustry} onChange={e => setFilterIndustry(e.target.value)} className="w-full bg-white border border-border rounded p-2 text-sm">
                  <option value="">All Industries</option>
                  <option value="Plastic Manufacturing">Plastic Manufacturing</option>
                  <option value="Automotive Component Manufacturing">Automotive Components</option>
@@ -186,13 +189,13 @@ export const Opportunities = () => {
              </div>
              <div className="flex-1">
                <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Location</label>
-               <input value={filterLocation} onChange={e => setFilterLocation(e.target.value)} placeholder="e.g. Coimbatore" className="w-full bg-white border border-border rounded p-2 text-sm" />
+               <input aria-label="Location" value={filterLocation} onChange={e => setFilterLocation(e.target.value)} placeholder="e.g. Coimbatore" className="w-full bg-white border border-border rounded p-2 text-sm" />
              </div>
            </div>
 
            {renderedCands}
            
-           {totalCandidatesCount === 0 && (
+           {networkState==="ready" && totalCandidatesCount === 0 && (
              <div className="bg-white border border-border p-8 rounded-sm text-center text-secondary font-medium">
                 No active network demands match your current waste streams (or current filters).
              </div>
@@ -200,7 +203,7 @@ export const Opportunities = () => {
         </div>
 
         {/* INTERNAL PATHWAYS */}
-        <div>
+        <div hidden={mode==="external"}>
            <h2 className="text-lg font-bold text-foreground mb-4">INTERNAL MATERIAL RECOVERY</h2>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
              {profile.waste_streams.map(ws => (

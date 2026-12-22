@@ -13,6 +13,8 @@ import { Materials } from './pages/Materials';
 import { WasteStreams } from './pages/WasteStreams';
 import { Settings } from './pages/Settings';
 
+import { Demands, Library } from './pages/Library';
+
 function App() {
   return (
     <ProfileProvider>
@@ -22,6 +24,8 @@ function App() {
           <Route path="/onboarding" element={<Onboarding />} />
           
           <Route path="/app" element={<AppShell />}>
+            <Route path="demands" element={<Demands />} />
+            <Route path="library" element={<Library />} />
             <Route index element={<Dashboard />} />
             <Route path="opportunities" element={<Opportunities />} />
             <Route path="recommendation" element={<RecommendationView />} />

@@ -24,6 +24,7 @@ export const Settings = () => {
     return (
       <div className="space-y-8 animate-in fade-in duration-500 max-w-4xl mx-auto">
         <div>
+          <span className="kicker">Management</span>
           <h1 className="text-3xl font-bold text-foreground tracking-tight">Settings</h1>
           <p className="text-secondary mt-1 text-sm font-medium">Manage your SymbioLink workspace and local profile.</p>
         </div>
@@ -44,7 +45,8 @@ export const Settings = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-3xl font-bold text-foreground tracking-tight">Settings</h1>
+        <span className="kicker">Management</span>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Settings</h1>
         <p className="text-secondary mt-1 text-sm font-medium">Manage your SymbioLink workspace and local profile.</p>
       </div>
 

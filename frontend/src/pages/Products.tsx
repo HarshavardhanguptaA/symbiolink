@@ -12,7 +12,6 @@ export const Products = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
-  const totalProd = profile.products.reduce((acc, p) => acc + (p.production_volume || 0), 0);
 
   const handleEdit = (prod: Product) => {
     setEditingId(prod.id);
@@ -65,8 +64,9 @@ export const Products = () => {
     <div className="space-y-8 animate-in fade-in duration-500 max-w-5xl">
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-3xl font-bold text-foreground tracking-tight">Products</h1>
-          <p className="text-secondary mt-1 text-sm font-medium">{profile.products.length} products · {totalProd} total production</p>
+          <span className="kicker">My industry</span>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Products &amp; processes</h1>
+          <p className="text-secondary mt-1 text-sm font-medium">{profile.products.length} products in this facility</p>
         </div>
         <button onClick={startNew} className="bg-brand text-white px-4 py-2 rounded-sm text-sm font-bold hover:bg-brand/90 transition-colors">+ Add Product</button>
       </div>
@@ -107,7 +107,7 @@ export const Products = () => {
               }
               return (
                 <tr key={prod.id} className="hover:bg-surface transition-colors">
-                  <td className="p-4 font-medium text-foreground">{prod.name}</td>
+                  <td className="p-4 font-medium text-foreground">{prod.name}<div className="text-xs text-secondary">{profile.mappings.filter(m => m.product_id === prod.id).map(m => profile.raw_materials.find(r => r.id === m.material_id)?.name).filter(Boolean).join(' · ') || 'No linked raw material'}</div></td>
                   <td className="p-4 text-secondary">{prod.category}</td>
                   <td className="p-4 text-secondary">{prod.production_volume} {prod.production_unit}</td>
                   <td className="p-4 text-right space-x-3">
