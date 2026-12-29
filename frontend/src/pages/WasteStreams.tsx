@@ -65,7 +65,7 @@ export const WasteStreams = () => {
   };
 
   const analyze = (id: string) => {
-    navigate(`/app/recommendation?waste_id=${id}`);
+    navigate(`/app/ai-matching?waste_id=${id}`);
   };
 
   const renderEditForm = () => {
@@ -77,17 +77,17 @@ export const WasteStreams = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="col-span-2">
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Waste Name</label>
-                <input aria-label="Waste Name" value={draft.name} onChange={e => setDraft({...draft, name: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Waste Name" value={draft.name} onChange={e => setDraft({...draft, name: e.target.value})} className="w-full bg-background border border-border rounded p-2 text-sm focus:border-brand" />
                 {errors.name && <div className="text-danger text-xs mt-1">{errors.name}</div>}
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Quantity (kg/mo)</label>
-                <input aria-label="Quantity (kg/mo)" type="number" value={draft.quantity || ''} onChange={e => setDraft({...draft, quantity: Number(e.target.value)})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Quantity (kg/mo)" type="number" value={draft.quantity || ''} onChange={e => setDraft({...draft, quantity: Number(e.target.value)})} className="w-full bg-background border border-border rounded p-2 text-sm focus:border-brand" />
                 {errors.quantity && <div className="text-danger text-xs mt-1">{errors.quantity}</div>}
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Processing Status</label>
-                <select aria-label="Processing Status" value={draft.processing_status} onChange={e => setDraft({...draft, processing_status: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm font-bold text-foreground">
+                <select aria-label="Processing Status" value={draft.processing_status} onChange={e => setDraft({...draft, processing_status: e.target.value})} className="w-full bg-background border border-border rounded p-2 text-sm font-bold text-foreground">
                   <option value="UNPROCESSED">UNPROCESSED</option>
                   <option value="PARTIALLY PROCESSED">PARTIALLY PROCESSED</option>
                   <option value="PROCESSED">PROCESSED</option>
@@ -95,16 +95,16 @@ export const WasteStreams = () => {
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Material</label>
-                <input aria-label="Material" value={draft.material} onChange={e => setDraft({...draft, material: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Material" value={draft.material} onChange={e => setDraft({...draft, material: e.target.value})} className="w-full bg-background border border-border rounded p-2 text-sm focus:border-brand" />
               </div>
               <div>
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Source Process</label>
-                <input aria-label="Source Process" value={draft.source_process} onChange={e => setDraft({...draft, source_process: e.target.value})} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand" />
+                <input aria-label="Source Process" value={draft.source_process} onChange={e => setDraft({...draft, source_process: e.target.value})} className="w-full bg-background border border-border rounded p-2 text-sm focus:border-brand" />
               </div>
             </div>
 
             {draft.processing_status !== 'UNPROCESSED' && (
-              <div className="bg-white p-4 rounded border border-border">
+              <div className="bg-background p-4 rounded border border-border">
                 <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Processing Operations (comma separated)</label>
                 <input aria-label="Processing Operations (comma separated)" value={draft.processing_operations.join(', ')} onChange={e => setDraft({...draft, processing_operations: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)})} className="w-full bg-surface border border-border rounded p-2 text-sm" placeholder="e.g. Sorting, Washing" />
               </div>
@@ -115,7 +115,7 @@ export const WasteStreams = () => {
                 {showAdvanced ? '- Hide Condition & Recovery Details' : '+ Show Condition & Recovery Details'}
               </button>
               {showAdvanced && (
-                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 border border-border rounded bg-white">
+                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 border border-border rounded bg-background">
                   <div>
                     <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Contamination</label>
                     <select aria-label="Contamination" value={draft.contamination} onChange={e => setDraft({...draft, contamination: e.target.value})} className="w-full border border-border rounded p-2 text-sm"><option>Low</option><option>Medium</option><option>High</option></select>
@@ -153,7 +153,7 @@ export const WasteStreams = () => {
         <button onClick={startNew} className="bg-brand text-white px-4 py-2 rounded-sm text-sm font-bold hover:bg-brand/90 transition-colors">+ Add Waste Stream</button>
       </div>
 
-      <div className="bg-white border border-border rounded-sm overflow-hidden">
+      <div className="bg-background border border-border rounded-sm overflow-hidden">
         <table className="w-full text-left text-sm">
           <thead className="bg-surface border-b border-border">
             <tr>

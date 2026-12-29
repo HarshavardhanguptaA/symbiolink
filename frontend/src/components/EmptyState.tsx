@@ -11,7 +11,7 @@ export const EmptyState = ({ onReset }: { onReset: () => void }) => {
       <div className="bg-background border border-border rounded-sm p-4 mb-8 text-sm text-foreground font-normal">
         This does not mean the material has no possible reuse pathway. It means the current evidence and knowledge base did not support a recommendation.
       </div>
-      <button onClick={onReset} className="px-8 py-3 bg-surface hover:bg-background border border-border text-white rounded-sm transition-colors font-medium">
+      <button onClick={onReset} className="px-8 py-3 bg-brand hover:bg-accent-hover text-white rounded-sm transition-colors font-medium">
         Start Another Analysis
       </button>
     </div>

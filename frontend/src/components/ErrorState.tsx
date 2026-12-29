@@ -6,7 +6,7 @@ export const ErrorState = ({ message, onRetry }: { message: string, onRetry: () 
       <AlertTriangle className="w-16 h-16 text-danger mx-auto mb-6" />
       <h2 className="text-2xl font-bold text-white mb-4">Analysis Error</h2>
       <p className="text-danger mb-8">{message}</p>
-      <button onClick={onRetry} className="px-8 py-3 bg-surface hover:bg-background border border-border text-white rounded-sm transition-colors font-medium">
+      <button onClick={onRetry} className="px-8 py-3 bg-brand hover:bg-accent-hover text-white rounded-sm transition-colors font-medium">
         Go Back
       </button>
     </div>

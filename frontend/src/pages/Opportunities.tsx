@@ -89,7 +89,7 @@ export const Opportunities = () => {
       if (candidates.length === 0) return null;
       
       return (
-        <div key={`net-${ws.id}`} className="mb-6 bg-white border border-border p-6 rounded-sm relative overflow-hidden">
+        <div key={`net-${ws.id}`} className="mb-6 bg-background border border-border p-6 rounded-sm relative overflow-hidden">
            <div className="absolute top-0 left-0 w-1 h-full bg-brand"></div>
            
            <div className="flex justify-between items-start mb-6">
@@ -111,8 +111,8 @@ export const Opportunities = () => {
                      <div className="text-base font-bold text-foreground">{cand.facility.company_name}</div>
                      <div className="text-xs text-secondary mb-2">{cand.facility.city}, {cand.facility.state} | {cand.facility.industry_sector}</div>
                      <div className="flex gap-2 flex-wrap">
-                        <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.materialMatch==='PASS'?'bg-white text-brand border border-brand':'bg-white text-foreground border border-border'}`}>Material name overlap</span>
-                        <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.quantityMatch==='PASS'?'bg-white text-brand border border-brand':'bg-white text-foreground border border-border'}`}>Qty: {cand.quantityMatch} ({cand.coverage}%)</span>
+                        <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.materialMatch==='PASS'?'bg-background text-brand border border-brand':'bg-background text-foreground border border-border'}`}>Material name overlap</span>
+                        <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cand.quantityMatch==='PASS'?'bg-background text-brand border border-brand':'bg-background text-foreground border border-border'}`}>Qty: {cand.quantityMatch} ({cand.coverage}%)</span>
                      </div>
                    </div>
                    <div className="text-right">
@@ -142,19 +142,19 @@ export const Opportunities = () => {
       <nav className="actions" aria-label="Analysis views"><Link className="textlink" to="?mode=internal">Internal recovery →</Link><Link className="textlink" to="?mode=external">Industrial symbiosis →</Link></nav>
       {networkState==="error" && <p role="alert">Network demands are unavailable.</p>}{networkState==="loading" && <p role="status">Loading network demands…</p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white border border-border p-6 rounded-none">
+        <div className="bg-background border border-border p-6 rounded-none">
           <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Demo Facilities</div>
           <div className="text-3xl font-bold text-foreground">{networkFacilityCount}</div>
         </div>
-        <div className="bg-white border border-border p-6 rounded-none">
+        <div className="bg-background border border-border p-6 rounded-none">
           <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Your Waste Streams</div>
           <div className="text-3xl font-bold text-foreground">{profile.waste_streams.length}</div>
         </div>
-        <div className="bg-white border border-border p-6 rounded-none">
+        <div className="bg-background border border-border p-6 rounded-none">
           <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Material Demands</div>
           <div className="text-3xl font-bold text-foreground">{networkDemandCount}</div>
         </div>
-        <div className="bg-white border border-border p-6 rounded-none">
+        <div className="bg-background border border-border p-6 rounded-none">
           <div className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Potential Matches</div>
           <div className="text-3xl font-bold text-brand">{totalCandidatesCount}</div>
         </div>
@@ -171,7 +171,7 @@ export const Opportunities = () => {
            <div className="flex gap-4 mb-6 bg-surface p-4 rounded-sm border border-border">
              <div className="flex-1">
                <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Material</label>
-               <select aria-label="Material" value={filterMaterial} onChange={e => setFilterMaterial(e.target.value)} className="w-full bg-white border border-border rounded p-2 text-sm">
+               <select aria-label="Material" value={filterMaterial} onChange={e => setFilterMaterial(e.target.value)} className="w-full bg-background border border-border rounded p-2 text-sm">
                  <option value="">All Materials</option>
                  <option value="PP">PP</option><option value="HDPE">HDPE</option><option value="LDPE">LDPE</option>
                  <option value="PET">PET</option><option value="PVC">PVC</option><option value="ABS">ABS</option>
@@ -179,7 +179,7 @@ export const Opportunities = () => {
              </div>
              <div className="flex-1">
                <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Industry</label>
-               <select aria-label="Industry" value={filterIndustry} onChange={e => setFilterIndustry(e.target.value)} className="w-full bg-white border border-border rounded p-2 text-sm">
+               <select aria-label="Industry" value={filterIndustry} onChange={e => setFilterIndustry(e.target.value)} className="w-full bg-background border border-border rounded p-2 text-sm">
                  <option value="">All Industries</option>
                  <option value="Plastic Manufacturing">Plastic Manufacturing</option>
                  <option value="Automotive Component Manufacturing">Automotive Components</option>
@@ -189,14 +189,14 @@ export const Opportunities = () => {
              </div>
              <div className="flex-1">
                <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Location</label>
-               <input aria-label="Location" value={filterLocation} onChange={e => setFilterLocation(e.target.value)} placeholder="e.g. Coimbatore" className="w-full bg-white border border-border rounded p-2 text-sm" />
+               <input aria-label="Location" value={filterLocation} onChange={e => setFilterLocation(e.target.value)} placeholder="e.g. Coimbatore" className="w-full bg-background border border-border rounded p-2 text-sm" />
              </div>
            </div>
 
            {renderedCands}
            
            {networkState==="ready" && totalCandidatesCount === 0 && (
-             <div className="bg-white border border-border p-8 rounded-sm text-center text-secondary font-medium">
+             <div className="bg-background border border-border p-8 rounded-sm text-center text-secondary font-medium">
                 No active network demands match your current waste streams (or current filters).
              </div>
            )}
@@ -207,7 +207,7 @@ export const Opportunities = () => {
            <h2 className="text-lg font-bold text-foreground mb-4">INTERNAL MATERIAL RECOVERY</h2>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
              {profile.waste_streams.map(ws => (
-                <div key={`int-${ws.id}`} className="bg-white border border-border p-6 rounded-sm flex flex-col h-full card-hover">
+                <div key={`int-${ws.id}`} className="bg-background border border-border p-6 rounded-sm flex flex-col h-full card-hover">
                    <div className="mb-4">
                      <div className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-2">Internal Recovery Analysis</div>
                      <div className="text-xl font-bold text-foreground leading-tight">{ws.name}</div>
@@ -230,7 +230,7 @@ export const Opportunities = () => {
                 </div>
              ))}
              {profile.waste_streams.length === 0 && (
-                <div className="col-span-2 bg-white border border-border p-8 rounded-sm text-center text-secondary font-medium">
+                <div className="col-span-2 bg-background border border-border p-8 rounded-sm text-center text-secondary font-medium">
                   Add waste streams to see internal valorization pathways.
                 </div>
              )}

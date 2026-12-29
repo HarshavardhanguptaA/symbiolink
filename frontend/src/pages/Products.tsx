@@ -66,12 +66,15 @@ export const Products = () => {
         <div>
           <span className="kicker">My industry</span>
           <h1 className="text-3xl font-bold text-foreground tracking-tight">Products &amp; processes</h1>
-          <p className="text-secondary mt-1 text-sm font-medium">{profile.products.length} products in this facility</p>
+          <p className="text-secondary mt-1 text-sm font-medium">
+            {profile.products.length}{" "}
+            {profile.products.length === 1 ? "product" : "products"} in this facility
+          </p>
         </div>
         <button onClick={startNew} className="bg-brand text-white px-4 py-2 rounded-sm text-sm font-bold hover:bg-brand/90 transition-colors">+ Add Product</button>
       </div>
 
-      <div className="bg-white border border-border rounded-sm overflow-hidden">
+      <div className="bg-background border border-border rounded-sm overflow-hidden">
         <table className="w-full text-left text-sm">
           <thead className="bg-surface border-b border-border">
             <tr>

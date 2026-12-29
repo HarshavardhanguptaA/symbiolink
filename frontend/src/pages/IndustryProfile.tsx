@@ -33,7 +33,7 @@ export const IndustryProfile = () => {
           <p className="text-secondary mt-1 text-sm font-medium">Manage your facility details.</p>
         </div>
         {!editing ? (
-          <button onClick={() => { setDraft(profile); setEditing(true); }} className="bg-white border border-border px-4 py-2 rounded text-sm font-bold text-foreground hover:bg-surface transition-colors">Edit Profile</button>
+          <button onClick={() => { setDraft(profile); setEditing(true); }} className="bg-background border border-border px-4 py-2 rounded text-sm font-bold text-foreground hover:bg-surface transition-colors">Edit Profile</button>
         ) : (
           <div className="flex gap-2">
             <button onClick={() => { setEditing(false); setErrors({}); }} className="bg-surface border border-border px-4 py-2 rounded text-sm font-bold text-foreground hover:bg-border transition-colors">Cancel</button>
@@ -42,13 +42,13 @@ export const IndustryProfile = () => {
         )}
       </div>
 
-      <div className="bg-white border border-border rounded-sm p-8 space-y-8">
+      <div className="bg-background border border-border rounded-sm p-8 space-y-8">
         <div className="grid grid-cols-2 gap-8">
           <div>
             <div className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-2">Company Name</div>
             {editing ? (
               <div>
-                <input aria-label="company name" value={draft.company_name} onChange={e => setDraft({...draft, company_name: e.target.value})} className="w-full bg-white border border-border p-2 rounded text-sm outline-none focus:border-brand" />
+                <input aria-label="company name" value={draft.company_name} onChange={e => setDraft({...draft, company_name: e.target.value})} className="w-full bg-background border border-border p-2 rounded text-sm outline-none focus:border-brand" />
                 {errors.company_name && <div className="text-danger text-xs mt-1">{errors.company_name}</div>}
               </div>
             ) : <div className="text-base font-medium text-foreground">{profile.company_name}</div>}
@@ -57,7 +57,7 @@ export const IndustryProfile = () => {
             <div className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-2">Industry Sector</div>
             {editing ? (
               <div>
-                <select aria-label="industry sector" value={draft.industry_sector} onChange={e => setDraft({...draft, industry_sector: e.target.value})} className="w-full bg-white border border-border p-2 rounded text-sm outline-none focus:border-brand">
+                <select aria-label="industry sector" value={draft.industry_sector} onChange={e => setDraft({...draft, industry_sector: e.target.value})} className="w-full bg-background border border-border p-2 rounded text-sm outline-none focus:border-brand">
                    <option value="Plastic Manufacturing">Plastic Manufacturing</option>
                    <option value="Textile Processing">Textile Processing</option>
                    <option value="Plastic Recycling">Plastic Recycling</option>
@@ -70,7 +70,7 @@ export const IndustryProfile = () => {
             <div className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-2">Location</div>
             {editing ? (
               <div>
-                <input aria-label="location" value={draft.location} onChange={e => setDraft({...draft, location: e.target.value})} className="w-full bg-white border border-border p-2 rounded text-sm outline-none focus:border-brand" />
+                <input aria-label="location" value={draft.location} onChange={e => setDraft({...draft, location: e.target.value})} className="w-full bg-background border border-border p-2 rounded text-sm outline-none focus:border-brand" />
                 {errors.location && <div className="text-danger text-xs mt-1">{errors.location}</div>}
               </div>
             ) : <div className="text-base font-medium text-foreground">{profile.location}</div>}
@@ -78,7 +78,7 @@ export const IndustryProfile = () => {
           <div>
             <div className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-2">Company Size</div>
             {editing ? (
-              <select aria-label="company size" value={draft.company_size} onChange={e => setDraft({...draft, company_size: e.target.value})} className="w-full bg-white border border-border p-2 rounded text-sm outline-none focus:border-brand">
+              <select aria-label="company size" value={draft.company_size} onChange={e => setDraft({...draft, company_size: e.target.value})} className="w-full bg-background border border-border p-2 rounded text-sm outline-none focus:border-brand">
                  <option>Micro</option><option>Small</option><option>Medium</option><option>Large</option>
               </select>
             ) : <div className="text-base font-medium text-foreground">{profile.company_size}</div>}
@@ -87,7 +87,7 @@ export const IndustryProfile = () => {
             <div className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-2">Production Capacity</div>
             {editing ? (
               <div>
-                <input aria-label="production capacity" type="number" value={draft.production_capacity} onChange={e => setDraft({...draft, production_capacity: Number(e.target.value)})} className="w-full bg-white border border-border p-2 rounded text-sm outline-none focus:border-brand" />
+                <input aria-label="production capacity" type="number" value={draft.production_capacity} onChange={e => setDraft({...draft, production_capacity: Number(e.target.value)})} className="w-full bg-background border border-border p-2 rounded text-sm outline-none focus:border-brand" />
                 {errors.production_capacity && <div className="text-danger text-xs mt-1">{errors.production_capacity}</div>}
               </div>
             ) : <div className="text-base font-medium text-foreground">{profile.production_capacity} {profile.production_unit}</div>}

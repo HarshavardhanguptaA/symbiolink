@@ -144,7 +144,7 @@ export const RecommendationView = () => {
   if (!wasteStream) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-        <div className="bg-white p-8 rounded-sm border border-border max-w-md w-full">
+        <div className="bg-background p-8 rounded-sm border border-border max-w-md w-full">
            <h2 className="text-xl font-bold text-foreground mb-2">Invalid Stream</h2>
            <p className="text-secondary text-sm mb-6">Could not identify the requested material stream.</p>
            <button onClick={() => navigate('/app/opportunities')} className="bg-brand text-white px-6 py-2 rounded-sm font-bold text-sm hover:bg-brand/90 transition-colors">Return to Opportunities</button>
@@ -183,7 +183,7 @@ export const RecommendationView = () => {
       </div></div>
 
       <div className="max-w-5xl mx-auto space-y-6">{error ? (
-        <div className="bg-white border border-border p-8 rounded-sm text-center">
+        <div className="bg-background border border-border p-8 rounded-sm text-center">
            <div className="w-16 h-16 bg-surface rounded-full flex items-center justify-center mx-auto mb-4">
              <Factory className="w-8 h-8 text-secondary" />
            </div>
@@ -196,7 +196,7 @@ export const RecommendationView = () => {
           
           {/* NETWORK MATCH HIGHLIGHT */}
           {networkDemand && (
-            <div className="bg-white border-2 border-brand rounded-sm p-6 relative overflow-hidden">
+            <div className="bg-background border-2 border-brand rounded-sm p-6 relative overflow-hidden">
               <Network className="absolute -right-4 -bottom-4 w-32 h-32 text-brand opacity-10" />
               <div className="text-[11px] font-bold text-foreground uppercase tracking-widest mb-4">Compatibility Assessment</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
@@ -224,7 +224,7 @@ export const RecommendationView = () => {
             {/* MAIN CONTENT */}
             <div className="lg:col-span-2 space-y-6">
               
-              <div className="bg-white border border-border rounded-sm p-6">
+              <div className="bg-background border border-border rounded-sm p-6">
                  <small>Pathway overview</small><h2 className="display">Material recovery</h2><p className="mb-4">{wasteStream.material} · {wasteStream.source_process} → {rec.output_material || "Output unspecified"}</p>
                  
                  <div className="space-y-4 text-sm mb-6">
@@ -258,7 +258,7 @@ export const RecommendationView = () => {
                  </div>
               </div>
 
-              <div className="bg-white border border-border rounded-sm p-6 relative overflow-hidden">
+              <div className="bg-background border border-border rounded-sm p-6 relative overflow-hidden">
                  {rec.evidence_resolution === 'stored_demo' && (
                     <div className="absolute top-0 right-0 bg-foreground text-white text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-bl font-bold">
                        DEMO MODE
@@ -277,7 +277,7 @@ export const RecommendationView = () => {
                          </div>
                          <h4 className="font-bold text-foreground mb-2 text-base leading-snug">{ev.title}</h4>
                          {ev.authors && <div className="text-xs text-secondary mb-4">{ev.authors} ({ev.year})</div>}
-                         <div className="text-sm text-foreground bg-white p-4 border border-border rounded-sm leading-relaxed">
+                         <div className="text-sm text-foreground bg-background p-4 border border-border rounded-sm leading-relaxed">
                            <div className="font-bold text-xs uppercase text-secondary mb-2">Findings summary</div>
                            {ev.summary}
                          </div>
@@ -286,12 +286,12 @@ export const RecommendationView = () => {
                              <a href={`https://doi.org/${ev.doi}`} target="_blank" rel="noreferrer" className="text-brand text-xs font-bold hover:underline flex items-center gap-1">
                                View Original Paper
                              </a>
-                             <div className="text-[10px] font-bold text-secondary uppercase px-2 py-1 bg-white border border-border rounded">Source: {ev.evidence_status === 'stored_demo' ? 'SymbioLink Stored Evidence' : 'OpenAlex'}</div>
+                             <div className="text-[10px] font-bold text-secondary uppercase px-2 py-1 bg-background border border-border rounded">Source: {ev.evidence_status === 'stored_demo' ? 'SymbioLink Stored Evidence' : 'OpenAlex'}</div>
                            </div>
                          )}
                        </div>
                      ))}
-                     <div className="bg-white border-2 border-brand p-4 rounded-sm mt-4">
+                     <div className="bg-background border-2 border-brand p-4 rounded-sm mt-4">
                         <p className="text-xs font-bold text-foreground mb-2">Review the cited source for applicability to this {wasteStream.material} stream.</p>
                         <p className="text-xs font-bold text-secondary">This evidence does not by itself validate the specific supplier-to-receiver exchange. Facility-specific validation is required before implementation.</p>
                      </div>
@@ -308,7 +308,7 @@ export const RecommendationView = () => {
             {/* SIDEBAR */}
             <div className="space-y-6">
               
-              <div className="bg-white border border-border rounded-sm p-6">
+              <div className="bg-background border border-border rounded-sm p-6">
                 <h3 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-6">Execution Constraints</h3>
                 <div className="space-y-3">
                   {!rec.constraints?.length && <p>Constraints unavailable. Engineering review required.</p>}
@@ -322,7 +322,7 @@ export const RecommendationView = () => {
               </div>
 
               {networkDemand && (
-                <div className="bg-white border border-border rounded-sm p-6">
+                <div className="bg-background border border-border rounded-sm p-6">
                    <h3 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-4">Receiver Action</h3>
                    {!showFeedback ? (
                      <button onClick={() => setShowFeedback(true)} className="w-full bg-foreground text-white font-bold text-sm py-3 rounded-sm hover:bg-foreground/90 transition-colors">
@@ -339,7 +339,7 @@ export const RecommendationView = () => {
                         <div className="bg-brand-light text-brand text-[10px] uppercase font-bold tracking-widest px-3 py-1.5 rounded text-center mb-2">SIMULATED DEMO FEEDBACK</div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Decision *</label>
-                          <select aria-label="Decision *" value={feedback.decision} onChange={e=>setFeedback({...feedback, decision: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Decision *" value={feedback.decision} onChange={e=>setFeedback({...feedback, decision: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-background">
                             <option>Interested</option>
                             <option>Needs Technical Validation</option>
                             <option>Not Suitable</option>
@@ -347,11 +347,11 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Expected Acceptance Qty (kg/mo)</label>
-                          <input aria-label="Expected Acceptance Qty (kg/mo)" type="number" value={feedback.expected_quantity} onChange={e=>setFeedback({...feedback, expected_quantity: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white" />
+                          <input aria-label="Expected Acceptance Qty (kg/mo)" type="number" value={feedback.expected_quantity} onChange={e=>setFeedback({...feedback, expected_quantity: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-background" />
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Validation Outcome</label>
-                          <select aria-label="Validation Outcome" value={feedback.validation_outcome} onChange={e=>setFeedback({...feedback, validation_outcome: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Validation Outcome" value={feedback.validation_outcome} onChange={e=>setFeedback({...feedback, validation_outcome: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-background">
                             <option>Not Tested</option>
                             <option>Lab Tested</option>
                             <option>Pilot Testing Required</option>
@@ -360,7 +360,7 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Evidence Usefulness</label>
-                          <select aria-label="Evidence Usefulness" value={feedback.evidence_usefulness} onChange={e=>setFeedback({...feedback, evidence_usefulness: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Evidence Usefulness" value={feedback.evidence_usefulness} onChange={e=>setFeedback({...feedback, evidence_usefulness: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-background">
                             <option>Very Useful</option>
                             <option>Useful</option>
                             <option>Limited</option>
@@ -369,7 +369,7 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Main Concern</label>
-                          <select aria-label="Main Concern" value={feedback.main_concern} onChange={e=>setFeedback({...feedback, main_concern: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white">
+                          <select aria-label="Main Concern" value={feedback.main_concern} onChange={e=>setFeedback({...feedback, main_concern: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-background">
                             <option>Material Quality</option>
                             <option>Contamination</option>
                             <option>Processing Cost</option>
@@ -381,7 +381,7 @@ export const RecommendationView = () => {
                         </div>
                         <div>
                           <label className="text-[10px] font-bold text-secondary uppercase tracking-widest block mb-1">Comments</label>
-                          <textarea aria-label="Comments" value={feedback.comments} onChange={e=>setFeedback({...feedback, comments: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-white h-20 resize-none"></textarea>
+                          <textarea aria-label="Comments" value={feedback.comments} onChange={e=>setFeedback({...feedback, comments: e.target.value})} className="w-full border border-border rounded p-2 text-sm bg-background h-20 resize-none"></textarea>
                         </div>
                         <div className="flex gap-2">
                            <button onClick={loadDemoFeedback} className="flex-1 bg-surface border border-border text-secondary text-xs font-bold py-2 rounded hover:text-white">Load Demo</button>

@@ -29,7 +29,7 @@ export const Settings = () => {
           <p className="text-secondary mt-1 text-sm font-medium">Manage your SymbioLink workspace and local profile.</p>
         </div>
         
-        <div className="bg-white border border-border p-8 rounded-sm text-center">
+        <div className="bg-background border border-border p-8 rounded-sm text-center">
           <p className="text-secondary font-medium mb-6">No industry profile has been created yet.</p>
           <button 
             onClick={() => navigate('/onboarding')} 
@@ -53,7 +53,7 @@ export const Settings = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         
         {/* PROFILE / WORKSPACE */}
-        <div className="bg-white border border-border rounded-sm p-6 h-full flex flex-col">
+        <div className="bg-background border border-border rounded-sm p-6 h-full flex flex-col">
           <h2 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-4">PROFILE / WORKSPACE</h2>
           <div className="space-y-4 mb-6">
             <div>
@@ -77,7 +77,7 @@ export const Settings = () => {
         </div>
 
         {/* DATA & STORAGE */}
-        <div className="bg-white border border-border rounded-sm p-6 h-full flex flex-col">
+        <div className="bg-background border border-border rounded-sm p-6 h-full flex flex-col">
           <h2 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-4">DATA & STORAGE</h2>
           <div className="mb-6">
             <div className="text-xs text-secondary font-medium mb-1">Local Profile Storage</div>
@@ -93,7 +93,7 @@ export const Settings = () => {
                 <div className="font-bold text-danger text-sm mb-2">Clear this industry profile?</div>
                 <div className="text-xs text-foreground mb-4">All locally stored products, materials, mappings, waste streams and demands will be removed from this browser.</div>
                 <div className="flex gap-2">
-                  <button onClick={() => setShowClearConfirm(false)} className="px-3 py-1.5 border border-border bg-white rounded text-xs font-bold text-secondary hover:text-foreground">Cancel</button>
+                  <button onClick={() => setShowClearConfirm(false)} className="px-3 py-1.5 border border-border bg-background rounded text-xs font-bold text-secondary hover:text-foreground">Cancel</button>
                   <button onClick={handleClear} className="px-3 py-1.5 bg-danger text-white rounded text-xs font-bold hover:bg-red-700">Clear Profile</button>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export const Settings = () => {
         </div>
 
         {/* DEMO DATA */}
-        <div className="bg-white border border-border rounded-sm p-6 h-full flex flex-col">
+        <div className="bg-background border border-border rounded-sm p-6 h-full flex flex-col">
           <h2 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-4">DEMO DATA</h2>
           <div className="mb-6">
             <div className="text-xs text-secondary font-medium mb-1">Demo Data</div>
@@ -117,7 +117,7 @@ export const Settings = () => {
               <div className="bg-surface border border-border p-4 rounded-sm">
                 <div className="font-bold text-foreground text-sm mb-4">Replace current profile with demo data?</div>
                 <div className="flex gap-2">
-                  <button onClick={() => setShowDemoConfirm(false)} className="px-3 py-1.5 border border-border bg-white rounded text-xs font-bold text-secondary hover:text-foreground">Cancel</button>
+                  <button onClick={() => setShowDemoConfirm(false)} className="px-3 py-1.5 border border-border bg-background rounded text-xs font-bold text-secondary hover:text-foreground">Cancel</button>
                   <button onClick={handleLoadDemo} className="px-3 py-1.5 bg-brand text-white rounded text-xs font-bold hover:bg-brand/90">Load Demo Data</button>
                 </div>
               </div>
@@ -132,7 +132,7 @@ export const Settings = () => {
         {/* NETWORK & ABOUT */}
         <div className="space-y-8 h-full">
           {/* NETWORK */}
-          <div className="bg-white border border-border rounded-sm p-6">
+          <div className="bg-background border border-border rounded-sm p-6">
             <h2 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-4">NETWORK</h2>
             <div>
               <div className="text-xs text-secondary font-medium mb-1">Network Registry</div>
@@ -144,7 +144,7 @@ export const Settings = () => {
           </div>
 
           {/* ABOUT */}
-          <div className="bg-white border border-border rounded-sm p-6">
+          <div className="bg-background border border-border rounded-sm p-6">
             <h2 className="text-[11px] font-bold text-secondary uppercase tracking-widest mb-4">ABOUT</h2>
             <div>
               <div className="text-sm font-bold text-foreground">SymbioLink</div>

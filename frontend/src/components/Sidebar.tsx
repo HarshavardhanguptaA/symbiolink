@@ -15,6 +15,7 @@ const groups = [
   [
     "Intelligence",
     [
+      ["AI Matching", "/ai-matching"],
       ["AI recommendations", "/app/opportunities"],
       ["Internal recovery", "/app/opportunities?mode=internal"],
       ["Industrial symbiosis", "/app/opportunities?mode=external"],
@@ -23,6 +24,7 @@ const groups = [
   [
     "Knowledge",
     [
+      ["Marketplace", "/marketplace"],
       ["Material library", "/app/library"],
       ["Scientific evidence", "/app/evidence"],
     ],

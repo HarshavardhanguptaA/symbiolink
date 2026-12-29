@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, Plus } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Plus } from 'lucide-react';
 import { useProfile } from '../context/ProfileContext';
+import { ConfirmationDialog, StatusIndicator } from '../components/workspace/WorkspaceUI';
 import { validateString, validateNumber } from '../utils/validation';
 import { generateId } from '../utils/id';
 
@@ -11,6 +12,22 @@ export const Onboarding = () => {
   const { profile, updateProfile, loadDemo } = useProfile();
   const [inlineErrors, setInlineErrors] = useState<Record<string, string>>({});
   const [showAdvanced, setShowAdvanced] = useState<Record<string, boolean>>({});
+  const [confirmDemo, setConfirmDemo] = useState(false);
+
+  const hasExistingData = Boolean(
+    profile.company_name ||
+      profile.products.length ||
+      profile.raw_materials.length ||
+      profile.waste_streams.length,
+  );
+
+  const handleLoadDemoClick = () => {
+    if (hasExistingData) {
+      setConfirmDemo(true);
+    } else {
+      loadDemo();
+    }
+  };
 
   const validateStep1 = () => {
     const errs: Record<string, string> = {};
@@ -145,19 +162,22 @@ export const Onboarding = () => {
             <h2 className="text-3xl font-bold text-foreground mb-2">Tell us about your industry</h2>
             <p className="text-secondary text-sm">Start by defining the facility we will be mapping.</p>
           </div>
-          <button onClick={loadDemo} className="text-xs bg-surface border border-border px-3 py-1.5 rounded text-foreground font-medium hover:bg-border transition-colors">Load Demo Industry</button>
+          <div className="flex items-center gap-2">
+            <StatusIndicator tone="demo">Dev Fixture</StatusIndicator>
+            <button type="button" onClick={handleLoadDemoClick} className="ws-btn ws-btn--secondary">Load Demo Industry</button>
+          </div>
         </div>
         
         <div className="space-y-6 max-w-2xl">
           <div className="grid grid-cols-2 gap-6">
             <div>
               <label className="block text-[13px] font-bold text-foreground mb-2">Company Name *</label>
-              <input aria-label="Company Name *" type="text" value={profile.company_name} onChange={e => updateProfile({ company_name: e.target.value })} className="w-full bg-white border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none" />
+              <input aria-label="Company Name *" type="text" value={profile.company_name} onChange={e => updateProfile({ company_name: e.target.value })} className="w-full bg-background border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none" />
               {inlineErrors.company_name && <div className="text-danger text-xs mt-1">{inlineErrors.company_name}</div>}
             </div>
             <div>
               <label className="block text-[13px] font-bold text-foreground mb-2">Industry Sector *</label>
-              <select aria-label="Industry Sector *" value={profile.industry_sector} onChange={e => updateProfile({ industry_sector: e.target.value })} className="w-full bg-white border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none">
+              <select aria-label="Industry Sector *" value={profile.industry_sector} onChange={e => updateProfile({ industry_sector: e.target.value })} className="w-full bg-background border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none">
                 <option value="">Select...</option>
                 <option value="Plastic Manufacturing">Plastic Manufacturing</option>
                 <option value="Textile Processing">Textile Processing</option>
@@ -169,14 +189,14 @@ export const Onboarding = () => {
           <div className="grid grid-cols-2 gap-6">
             <div>
               <label className="block text-[13px] font-bold text-foreground mb-2">Company Size</label>
-              <select aria-label="Company Size" value={profile.company_size} onChange={e => updateProfile({ company_size: e.target.value })} className="w-full bg-white border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none">
+              <select aria-label="Company Size" value={profile.company_size} onChange={e => updateProfile({ company_size: e.target.value })} className="w-full bg-background border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none">
                 <option value="">Select...</option>
                 <option>Micro</option><option>Small</option><option>Medium</option><option>Large</option>
               </select>
             </div>
             <div>
               <label className="block text-[13px] font-bold text-foreground mb-2">Location *</label>
-              <input aria-label="Location *" type="text" value={profile.location} onChange={e => updateProfile({ location: e.target.value })} className="w-full bg-white border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none" />
+              <input aria-label="Location *" type="text" value={profile.location} onChange={e => updateProfile({ location: e.target.value })} className="w-full bg-background border border-border text-foreground rounded-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none" />
               {inlineErrors.location && <div className="text-danger text-xs mt-1">{inlineErrors.location}</div>}
             </div>
           </div>
@@ -184,7 +204,7 @@ export const Onboarding = () => {
              <div>
               <label className="block text-[13px] font-bold text-foreground mb-2">Monthly Prod Capacity</label>
               <div className="flex">
-                <input type="number" value={profile.production_capacity || ''} onChange={e => updateProfile({ production_capacity: Number(e.target.value) })} className="w-full bg-white border border-border border-r-0 text-foreground rounded-l-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none" />
+                <input type="number" value={profile.production_capacity || ''} onChange={e => updateProfile({ production_capacity: Number(e.target.value) })} className="w-full bg-background border border-border border-r-0 text-foreground rounded-l-sm p-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none" />
                 <span className="bg-surface border border-border rounded-r-sm px-3 flex items-center text-xs text-secondary font-medium">kg/mo</span>
               </div>
               {inlineErrors.production_capacity && <div className="text-danger text-xs mt-1">{inlineErrors.production_capacity}</div>}
@@ -204,16 +224,16 @@ export const Onboarding = () => {
         </div>
         <div className="space-y-4 max-w-4xl">
           {profile.products.map(prod => (
-             <div key={prod.id} className="bg-white border border-border rounded-sm p-5 flex gap-4 items-start">
+             <div key={prod.id} className="bg-background border border-border rounded-sm p-5 flex gap-4 items-start">
                 <div className="flex-1">
-                  <input className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={prod.name} placeholder="Product Name" onChange={(e) => updateProfile({ products: profile.products.map(p => p.id === prod.id ? {...p, name: e.target.value} : p) })} />
+                  <input className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={prod.name} placeholder="Product Name" onChange={(e) => updateProfile({ products: profile.products.map(p => p.id === prod.id ? {...p, name: e.target.value} : p) })} />
                   {inlineErrors[`p_name_${prod.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`p_name_${prod.id}`]}</div>}
                 </div>
                 <div className="flex-1">
-                  <input className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={prod.category} placeholder="Category" onChange={(e) => updateProfile({ products: profile.products.map(p => p.id === prod.id ? {...p, category: e.target.value} : p) })} />
+                  <input className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={prod.category} placeholder="Category" onChange={(e) => updateProfile({ products: profile.products.map(p => p.id === prod.id ? {...p, category: e.target.value} : p) })} />
                 </div>
                 <div className="w-32">
-                  <input type="number" className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={prod.production_volume || ''} placeholder="Vol" onChange={(e) => updateProfile({ products: profile.products.map(p => p.id === prod.id ? {...p, production_volume: Number(e.target.value)} : p) })} />
+                  <input type="number" className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={prod.production_volume || ''} placeholder="Vol" onChange={(e) => updateProfile({ products: profile.products.map(p => p.id === prod.id ? {...p, production_volume: Number(e.target.value)} : p) })} />
                   {inlineErrors[`p_vol_${prod.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`p_vol_${prod.id}`]}</div>}
                 </div>
                 <button onClick={() => updateProfile({ products: profile.products.filter(p => p.id !== prod.id) })} className="text-danger hover:text-red-700 font-bold text-xs px-2 py-2 mt-1">Delete</button>
@@ -232,20 +252,20 @@ export const Onboarding = () => {
         </div>
         <div className="space-y-4 max-w-4xl">
           {profile.raw_materials.map(mat => (
-             <div key={mat.id} className="bg-white border border-border rounded-sm p-5 flex gap-4 items-start">
+             <div key={mat.id} className="bg-background border border-border rounded-sm p-5 flex gap-4 items-start">
                 <div className="flex-1">
-                  <input className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.name} placeholder="Material Name" onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, name: e.target.value} : p) })} />
+                  <input className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.name} placeholder="Material Name" onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, name: e.target.value} : p) })} />
                   {inlineErrors[`m_name_${mat.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`m_name_${mat.id}`]}</div>}
                 </div>
                 <div className="flex-1">
-                  <input className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.grade} placeholder="Grade" onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, grade: e.target.value} : p) })} />
+                  <input className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.grade} placeholder="Grade" onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, grade: e.target.value} : p) })} />
                 </div>
                 <div className="w-32">
-                  <input type="number" className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.quantity || ''} placeholder="Qty" onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, quantity: Number(e.target.value)} : p) })} />
+                  <input type="number" className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.quantity || ''} placeholder="Qty" onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, quantity: Number(e.target.value)} : p) })} />
                   {inlineErrors[`m_qty_${mat.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`m_qty_${mat.id}`]}</div>}
                 </div>
                 <div className="w-32">
-                  <select className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.source_type} onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, source_type: e.target.value} : p) })}>
+                  <select className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={mat.source_type} onChange={(e) => updateProfile({ raw_materials: profile.raw_materials.map(p => p.id === mat.id ? {...p, source_type: e.target.value} : p) })}>
                     <option value="Virgin">Virgin</option>
                     <option value="Recycled">Recycled</option>
                     <option value="Mixed">Mixed</option>
@@ -270,7 +290,7 @@ export const Onboarding = () => {
             const pMaps = profile.mappings.filter(m => m.product_id === prod.id);
             const totalPct = pMaps.reduce((sum, m) => sum + (m.percentage || 0), 0);
             return (
-            <div key={prod.id} className="bg-white border border-border rounded-sm p-6">
+            <div key={prod.id} className="bg-background border border-border rounded-sm p-6">
               <div className="flex justify-between items-center mb-6">
                  <div>
                    <h4 className="font-bold text-foreground text-lg">{prod.name || 'Unnamed Product'}</h4>
@@ -288,11 +308,11 @@ export const Onboarding = () => {
                       <span className="text-sm font-bold text-foreground w-48 truncate">{mat?.name}</span>
                       <div className="flex-1 flex gap-2">
                         <div>
-                          <input aria-label="Mapping quantity" type="number" className="bg-white border border-border rounded p-1.5 text-sm text-foreground w-20 focus:border-brand" value={map.quantity} onChange={(e) => updateProfile({ mappings: profile.mappings.map(m => m.id === map.id ? {...m, quantity: Number(e.target.value)} : m) })}/> <span className="text-xs text-secondary mt-2">kg/mo</span>
+                          <input aria-label="Mapping quantity" type="number" className="bg-background border border-border rounded p-1.5 text-sm text-foreground w-20 focus:border-brand" value={map.quantity} onChange={(e) => updateProfile({ mappings: profile.mappings.map(m => m.id === map.id ? {...m, quantity: Number(e.target.value)} : m) })}/> <span className="text-xs text-secondary mt-2">kg/mo</span>
                           {inlineErrors[`map_qty_${map.id}`] && <div className="text-danger text-xs">{inlineErrors[`map_qty_${map.id}`]}</div>}
                         </div>
                         <div className="ml-4">
-                          <input aria-label="Mapping percentage" type="number" className="bg-white border border-border rounded p-1.5 text-sm text-foreground w-16 focus:border-brand" value={map.percentage} onChange={(e) => updateProfile({ mappings: profile.mappings.map(m => m.id === map.id ? {...m, percentage: Number(e.target.value)} : m) })}/> <span className="text-xs text-secondary mt-2">%</span>
+                          <input aria-label="Mapping percentage" type="number" className="bg-background border border-border rounded p-1.5 text-sm text-foreground w-16 focus:border-brand" value={map.percentage} onChange={(e) => updateProfile({ mappings: profile.mappings.map(m => m.id === map.id ? {...m, percentage: Number(e.target.value)} : m) })}/> <span className="text-xs text-secondary mt-2">%</span>
                           {inlineErrors[`map_pct_${map.id}`] && <div className="text-danger text-xs">{inlineErrors[`map_pct_${map.id}`]}</div>}
                         </div>
                       </div>
@@ -302,7 +322,7 @@ export const Onboarding = () => {
                 })}
               </div>
               <div className="flex gap-3 mt-4 items-center">
-                <select aria-label="Material to map" id={`sel-${prod.id}`} className="bg-white border border-border rounded p-2 text-sm text-foreground w-64 outline-none focus:border-brand">
+                <select aria-label="Material to map" id={`sel-${prod.id}`} className="bg-background border border-border rounded p-2 text-sm text-foreground w-64 outline-none focus:border-brand">
                   <option value="">Select Material...</option>
                   {profile.raw_materials.map(rm => <option key={rm.id} value={rm.id}>{rm.name}</option>)}
                 </select>
@@ -328,10 +348,10 @@ export const Onboarding = () => {
         </div>
         <div className="space-y-6 max-w-4xl">
           {profile.waste_streams.map(ws => (
-            <div key={ws.id} className="bg-white border border-border rounded-sm p-6">
+            <div key={ws.id} className="bg-background border border-border rounded-sm p-6">
               <div className="flex gap-4 items-start mb-6">
                 <div className="flex-1">
-                  <input className="w-full bg-white border border-border rounded p-2 text-base font-bold text-foreground focus:border-brand outline-none" value={ws.name} placeholder="Waste Stream Name" onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, name: e.target.value} : p) })} />
+                  <input className="w-full bg-background border border-border rounded p-2 text-base font-bold text-foreground focus:border-brand outline-none" value={ws.name} placeholder="Waste Stream Name" onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, name: e.target.value} : p) })} />
                   {inlineErrors[`w_name_${ws.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`w_name_${ws.id}`]}</div>}
                 </div>
                 <button onClick={() => updateProfile({ waste_streams: profile.waste_streams.filter(p => p.id !== ws.id) })} className="text-danger hover:bg-danger-bg font-bold text-xs border border-danger/30 px-3 py-2.5 rounded transition-colors">Delete Stream</button>
@@ -339,23 +359,23 @@ export const Onboarding = () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div>
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Source Process</label>
-                  <input aria-label="Source Process" className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={ws.source_process} placeholder="e.g. Injection Molding" onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, source_process: e.target.value} : p) })} />
+                  <input aria-label="Source Process" className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={ws.source_process} placeholder="e.g. Injection Molding" onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, source_process: e.target.value} : p) })} />
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Material</label>
-                  <input aria-label="Material" className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={ws.material} placeholder="e.g. PP" onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, material: e.target.value} : p) })} />
+                  <input aria-label="Material" className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={ws.material} placeholder="e.g. PP" onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, material: e.target.value} : p) })} />
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Quantity</label>
                   <div className="flex">
-                    <input type="number" className="w-full bg-white border border-border border-r-0 rounded-l p-2 text-sm text-foreground focus:border-brand outline-none" value={ws.quantity || ''} onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, quantity: Number(e.target.value)} : p) })} />
+                    <input type="number" className="w-full bg-background border border-border border-r-0 rounded-l p-2 text-sm text-foreground focus:border-brand outline-none" value={ws.quantity || ''} onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, quantity: Number(e.target.value)} : p) })} />
                     <span className="bg-surface border border-border rounded-r px-2 flex items-center text-xs text-secondary">kg</span>
                   </div>
                   {inlineErrors[`w_qty_${ws.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`w_qty_${ws.id}`]}</div>}
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Processing Status</label>
-                  <select aria-label="Processing Status" className="w-full bg-white border border-border rounded p-2 text-[12px] font-bold text-foreground focus:border-brand outline-none" value={ws.processing_status} onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, processing_status: e.target.value, processing_operations: e.target.value==='UNPROCESSED'?[]:p.processing_operations} : p) })}>
+                  <select aria-label="Processing Status" className="w-full bg-background border border-border rounded p-2 text-[12px] font-bold text-foreground focus:border-brand outline-none" value={ws.processing_status} onChange={(e) => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, processing_status: e.target.value, processing_operations: e.target.value==='UNPROCESSED'?[]:p.processing_operations} : p) })}>
                     <option value="UNPROCESSED">UNPROCESSED</option>
                     <option value="PARTIALLY PROCESSED">PARTIALLY PROCESSED</option>
                     <option value="PROCESSED">PROCESSED</option>
@@ -366,7 +386,7 @@ export const Onboarding = () => {
               {ws.processing_status !== 'UNPROCESSED' && (
                 <div className="mt-6 bg-surface p-4 rounded-sm border border-border">
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Processing Operations (comma separated)</label>
-                  <input aria-label="Processing Operations (comma separated)" value={ws.processing_operations.join(', ')} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, processing_operations: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full bg-white border border-border rounded p-2 text-sm focus:border-brand outline-none" placeholder="e.g. Sorting, Washing" />
+                  <input aria-label="Processing Operations (comma separated)" value={ws.processing_operations.join(', ')} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, processing_operations: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full bg-background border border-border rounded p-2 text-sm focus:border-brand outline-none" placeholder="e.g. Sorting, Washing" />
                 </div>
               )}
 
@@ -378,15 +398,15 @@ export const Onboarding = () => {
                    <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 border border-border rounded bg-surface">
                      <div>
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Contamination</label>
-                       <select aria-label="Contamination" value={ws.contamination} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, contamination: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white"><option>Low</option><option>Medium</option><option>High</option></select>
+                       <select aria-label="Contamination" value={ws.contamination} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, contamination: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background"><option>Low</option><option>Medium</option><option>High</option></select>
                      </div>
                      <div>
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Mixed Material</label>
-                       <select aria-label="Mixed Material" value={ws.mixed_material} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, mixed_material: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white"><option>No</option><option>Yes</option></select>
+                       <select aria-label="Mixed Material" value={ws.mixed_material} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, mixed_material: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background"><option>No</option><option>Yes</option></select>
                      </div>
                      <div className="col-span-2">
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Current Recovery Method</label>
-                       <input aria-label="Current Recovery Method" value={ws.current_recovery} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, current_recovery: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white" />
+                       <input aria-label="Current Recovery Method" value={ws.current_recovery} onChange={e => updateProfile({ waste_streams: profile.waste_streams.map(p => p.id === ws.id ? {...p, current_recovery: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background" />
                      </div>
                    </div>
                  )}
@@ -407,10 +427,10 @@ export const Onboarding = () => {
         </div>
         <div className="space-y-6 max-w-4xl">
           {profile.material_demands.map(md => (
-            <div key={md.id} className="bg-white border border-border rounded-sm p-6">
+            <div key={md.id} className="bg-background border border-border rounded-sm p-6">
               <div className="flex gap-4 items-start mb-6">
                 <div className="flex-1 relative">
-                  <input className="w-full bg-white border border-border rounded p-2 text-base font-bold text-foreground focus:border-brand outline-none" list="materials-list" value={md.material} placeholder="e.g. Recycled HDPE" onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, material: e.target.value} : p) })} />
+                  <input className="w-full bg-background border border-border rounded p-2 text-base font-bold text-foreground focus:border-brand outline-none" list="materials-list" value={md.material} placeholder="e.g. Recycled HDPE" onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, material: e.target.value} : p) })} />
                   <datalist id="materials-list">
                     <option value="PP" /><option value="HDPE" /><option value="LDPE" /><option value="LLDPE" />
                     <option value="ABS" /><option value="PET" /><option value="PVC" />
@@ -423,21 +443,21 @@ export const Onboarding = () => {
                 <div>
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Min Qty</label>
                   <div className="flex">
-                    <input type="number" className="w-full bg-white border border-border border-r-0 rounded-l p-2 text-sm text-foreground focus:border-brand outline-none" value={md.required_quantity_min || ''} onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, required_quantity_min: Number(e.target.value)} : p) })} />
+                    <input type="number" className="w-full bg-background border border-border border-r-0 rounded-l p-2 text-sm text-foreground focus:border-brand outline-none" value={md.required_quantity_min || ''} onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, required_quantity_min: Number(e.target.value)} : p) })} />
                   </div>
                   {inlineErrors[`d_min_${md.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`d_min_${md.id}`]}</div>}
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Max Qty</label>
                   <div className="flex">
-                    <input type="number" className="w-full bg-white border border-border border-r-0 rounded-l p-2 text-sm text-foreground focus:border-brand outline-none" value={md.required_quantity_max || ''} onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, required_quantity_max: Number(e.target.value)} : p) })} />
+                    <input type="number" className="w-full bg-background border border-border border-r-0 rounded-l p-2 text-sm text-foreground focus:border-brand outline-none" value={md.required_quantity_max || ''} onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, required_quantity_max: Number(e.target.value)} : p) })} />
                     <span className="bg-surface border border-border rounded-r px-2 flex items-center text-xs text-secondary">{md.unit}</span>
                   </div>
                   {inlineErrors[`d_max_${md.id}`] && <div className="text-danger text-xs mt-1">{inlineErrors[`d_max_${md.id}`]}</div>}
                 </div>
                 <div className="col-span-2">
                   <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">Intended Application</label>
-                  <input aria-label="Intended Application" className="w-full bg-white border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={md.intended_application} placeholder="e.g. Non-food packaging film" onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, intended_application: e.target.value} : p) })} />
+                  <input aria-label="Intended Application" className="w-full bg-background border border-border rounded p-2 text-sm text-foreground focus:border-brand outline-none" value={md.intended_application} placeholder="e.g. Non-food packaging film" onChange={(e) => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, intended_application: e.target.value} : p) })} />
                 </div>
               </div>
 
@@ -449,19 +469,19 @@ export const Onboarding = () => {
                    <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 p-4 border border-border rounded bg-surface">
                      <div>
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Max Contamination</label>
-                       <select aria-label="Max Contamination" value={md.max_contamination} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, max_contamination: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white"><option>Low</option><option>Medium</option><option>High</option></select>
+                       <select aria-label="Max Contamination" value={md.max_contamination} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, max_contamination: e.target.value} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background"><option>Low</option><option>Medium</option><option>High</option></select>
                      </div>
                      <div className="col-span-3">
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Acceptable Forms (comma separated)</label>
-                       <input aria-label="Acceptable Forms (comma separated)" value={md.acceptable_forms.join(', ')} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, acceptable_forms: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white" placeholder="e.g. Pellets, Clean regrind" />
+                       <input aria-label="Acceptable Forms (comma separated)" value={md.acceptable_forms.join(', ')} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, acceptable_forms: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background" placeholder="e.g. Pellets, Clean regrind" />
                      </div>
                      <div className="col-span-2">
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Acceptable Processing States</label>
-                       <input aria-label="Acceptable Processing States" value={md.acceptable_processing_states.join(', ')} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, acceptable_processing_states: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white" placeholder="e.g. Processed, Pelletized" />
+                       <input aria-label="Acceptable Processing States" value={md.acceptable_processing_states.join(', ')} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, acceptable_processing_states: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background" placeholder="e.g. Processed, Pelletized" />
                      </div>
                      <div className="col-span-2">
                        <label className="text-[11px] font-bold text-secondary uppercase tracking-widest block mb-1">Processing Requirements</label>
-                       <input aria-label="Processing Requirements" value={md.processing_requirements.join(', ')} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, processing_requirements: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full border border-border rounded p-2 text-sm bg-white" placeholder="e.g. Injection molding compatible" />
+                       <input aria-label="Processing Requirements" value={md.processing_requirements.join(', ')} onChange={e => updateProfile({ material_demands: profile.material_demands.map(p => p.id === md.id ? {...p, processing_requirements: e.target.value.split(',').map(s=>s.trim()).filter(Boolean)} : p) })} className="w-full border border-border rounded p-2 text-sm bg-background" placeholder="e.g. Injection molding compatible" />
                      </div>
                    </div>
                  )}
@@ -497,9 +517,9 @@ export const Onboarding = () => {
             <section>
               <div className="flex justify-between items-end border-b border-border pb-2 mb-4">
                 <h3 className="font-bold text-foreground text-lg">01 Industry</h3>
-                <button onClick={() => setCurrentStep(1)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-white hover:bg-border transition-colors">Edit</button>
+                <button onClick={() => setCurrentStep(1)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-background hover:bg-border transition-colors">Edit</button>
               </div>
-              <div className="bg-white border border-border p-6 grid grid-cols-2 gap-y-4 gap-x-8 text-sm">
+              <div className="bg-background border border-border p-6 grid grid-cols-2 gap-y-4 gap-x-8 text-sm">
                 <div><span className="block font-bold mb-1">Company Name</span>{profile.company_name || 'Not provided'}</div>
                 <div><span className="block font-bold mb-1">Industry Sector</span>{profile.industry_sector || 'Not provided'}</div>
                 <div><span className="block font-bold mb-1">Location</span>{profile.location || 'Not provided'}</div>
@@ -512,12 +532,12 @@ export const Onboarding = () => {
             <section>
               <div className="flex justify-between items-end border-b border-border pb-2 mb-4">
                 <h3 className="font-bold text-foreground text-lg">02 Products</h3>
-                <button onClick={() => setCurrentStep(2)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-white hover:bg-border transition-colors">Edit Products</button>
+                <button onClick={() => setCurrentStep(2)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-background hover:bg-border transition-colors">Edit Products</button>
               </div>
               <div className="font-bold text-sm mb-4">{profile.products.length} Products • {totalProd} units/month total</div>
               <div className="space-y-4">
                 {profile.products.map(p => (
-                  <div key={p.id} className="bg-white border border-border p-4 text-sm flex justify-between items-center">
+                  <div key={p.id} className="bg-background border border-border p-4 text-sm flex justify-between items-center">
                     <div>
                       <div className="font-bold text-base">{p.name || 'Unnamed'}</div>
                       <div>{p.category || 'Uncategorized'}</div>
@@ -533,12 +553,12 @@ export const Onboarding = () => {
             <section>
               <div className="flex justify-between items-end border-b border-border pb-2 mb-4">
                 <h3 className="font-bold text-foreground text-lg">03 Raw Materials</h3>
-                <button onClick={() => setCurrentStep(3)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-white hover:bg-border transition-colors">Edit Materials</button>
+                <button onClick={() => setCurrentStep(3)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-background hover:bg-border transition-colors">Edit Materials</button>
               </div>
               <div className="font-bold text-sm mb-4">Total Materials: {profile.raw_materials.length} • Total Consumption: {totalMat} kg/month</div>
               <div className="space-y-4">
                 {profile.raw_materials.map(m => (
-                  <div key={m.id} className="bg-white border border-border p-4 text-sm flex justify-between items-center">
+                  <div key={m.id} className="bg-background border border-border p-4 text-sm flex justify-between items-center">
                     <div>
                       <div className="font-bold text-base">{m.name || 'Unnamed'}</div>
                       <div>{m.grade || 'No grade'} • {m.source_type}</div>
@@ -554,17 +574,17 @@ export const Onboarding = () => {
             <section>
               <div className="flex justify-between items-end border-b border-border pb-2 mb-4">
                 <h3 className="font-bold text-foreground text-lg">04 Product–Material Mapping</h3>
-                <button onClick={() => setCurrentStep(4)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-white hover:bg-border transition-colors">Edit Mapping</button>
+                <button onClick={() => setCurrentStep(4)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-background hover:bg-border transition-colors">Edit Mapping</button>
               </div>
               <div className="space-y-4">
                 {profile.products.map(p => {
                   const pMaps = profile.mappings.filter(m => m.product_id === p.id);
                   const totalPct = pMaps.reduce((sum, m) => sum + (m.percentage || 0), 0);
                   return (
-                    <div key={p.id} className="bg-white border border-border p-4 text-sm">
+                    <div key={p.id} className="bg-background border border-border p-4 text-sm">
                       <div className="flex justify-between items-center mb-3">
                         <div className="font-bold text-base">{p.name || 'Unnamed Product'}</div>
-                        <div className={`font-bold px-2 py-0.5 border ${totalPct===100?'border-border text-foreground':'border-border text-foreground bg-white'}`}>
+                        <div className={`font-bold px-2 py-0.5 border ${totalPct===100?'border-border text-foreground':'border-border text-foreground bg-background'}`}>
                           {totalPct===100 ? '100%' : `${totalPct}% — Needs Attention`}
                         </div>
                       </div>
@@ -590,12 +610,12 @@ export const Onboarding = () => {
             <section>
               <div className="flex justify-between items-end border-b border-border pb-2 mb-4">
                 <h3 className="font-bold text-foreground text-lg">05 Waste Streams</h3>
-                <button onClick={() => setCurrentStep(5)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-white hover:bg-border transition-colors">Edit Waste Streams</button>
+                <button onClick={() => setCurrentStep(5)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-background hover:bg-border transition-colors">Edit Waste Streams</button>
               </div>
               <div className="font-bold text-sm mb-4">Waste Streams: {profile.waste_streams.length} • Total Waste: {totalWaste} kg/month</div>
               <div className="space-y-4">
                 {profile.waste_streams.map(w => (
-                  <div key={w.id} className="bg-white border border-border p-4 text-sm">
+                  <div key={w.id} className="bg-background border border-border p-4 text-sm">
                     <div className="flex justify-between items-start mb-3">
                       <div>
                         <div className="font-bold text-base">{w.name || 'Unnamed Waste'}</div>
@@ -623,11 +643,11 @@ export const Onboarding = () => {
             <section>
               <div className="flex justify-between items-end border-b border-border pb-2 mb-4">
                 <h3 className="font-bold text-foreground text-lg">06 Material Demands</h3>
-                <button onClick={() => setCurrentStep(6)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-white hover:bg-border transition-colors">Edit Demands</button>
+                <button onClick={() => setCurrentStep(6)} className="text-sm font-bold text-foreground border border-border px-3 py-1 bg-background hover:bg-border transition-colors">Edit Demands</button>
               </div>
               <div className="space-y-4">
                 {profile.material_demands.map(d => (
-                  <div key={d.id} className="bg-white border border-border p-4 text-sm">
+                  <div key={d.id} className="bg-background border border-border p-4 text-sm">
                     <div className="flex justify-between items-start mb-3">
                       <div className="font-bold text-base uppercase">{d.material || 'Unnamed Material'}</div>
                       <div className="font-bold">{d.required_quantity_min}–{d.required_quantity_max} {d.unit}</div>
@@ -647,15 +667,15 @@ export const Onboarding = () => {
           </div>
           
           <div className="w-[340px] shrink-0 sticky top-8">
-            <div className="bg-white border border-border p-6">
+            <div className="bg-background border border-border p-6">
               <div className="text-xs font-bold text-foreground uppercase tracking-widest mb-4">PROFILE READINESS</div>
               
               {!isReady ? (
-                <div className="bg-white border border-border p-3 text-foreground font-bold flex items-center gap-2 mb-6 text-sm uppercase">INCOMPLETE</div>
+                <div className="bg-background border border-border p-3 text-foreground font-bold flex items-center gap-2 mb-6 text-sm uppercase">INCOMPLETE</div>
               ) : !isPerfect ? (
-                <div className="bg-white border border-border p-3 text-foreground font-bold flex items-center gap-2 mb-6 text-sm uppercase">NEEDS ATTENTION</div>
+                <div className="bg-background border border-border p-3 text-foreground font-bold flex items-center gap-2 mb-6 text-sm uppercase">NEEDS ATTENTION</div>
               ) : (
-                <div className="bg-white border border-brand p-3 text-brand font-bold flex items-center gap-2 mb-6 text-sm uppercase">READY</div>
+                <div className="bg-background border border-brand p-3 text-brand font-bold flex items-center gap-2 mb-6 text-sm uppercase">READY</div>
               )}
               
               <div className="space-y-3 mb-8">
@@ -665,10 +685,10 @@ export const Onboarding = () => {
               </div>
 
               <div className="space-y-3">
-                <button disabled={!isReady} onClick={handleFinish} className="w-full py-3 bg-brand text-white hover:bg-[#006B43] border border-border transition-colors text-sm font-bold flex items-center justify-center disabled:opacity-50 disabled:bg-white disabled:text-foreground disabled:cursor-not-allowed">
+                <button disabled={!isReady} onClick={handleFinish} className="w-full py-3 bg-brand text-white hover:bg-[#006B43] border border-border transition-colors text-sm font-bold flex items-center justify-center disabled:opacity-50 disabled:bg-background disabled:text-foreground disabled:cursor-not-allowed">
                   Create Industry Profile →
                 </button>
-                <button onClick={() => setCurrentStep(6)} className="w-full py-3 bg-white text-foreground border border-border hover:bg-border transition-colors text-sm font-bold flex items-center justify-center">
+                <button onClick={() => setCurrentStep(6)} className="w-full py-3 bg-background text-foreground border border-border hover:bg-border transition-colors text-sm font-bold flex items-center justify-center">
                   ← Back
                 </button>
               </div>
@@ -680,43 +700,68 @@ export const Onboarding = () => {
   };
 
   return (
-    <div className="setup min-h-screen bg-background flex flex-col font-sans">
-      <header className="h-16 border-b border-border flex items-center px-8">
-        <span className="font-bold text-lg text-foreground tracking-tight">SymbioLink / Industry setup</span>
+    <div className="workspace-theme setup min-h-screen bg-background flex flex-col font-sans">
+      <header className="h-16 bg-surface border-b border-border flex items-center justify-between px-6 md:px-8">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded bg-[#F5FF00] text-[#101010] font-bold text-xs">SL</span>
+          <span className="font-bold text-base text-foreground tracking-tight">SymbioLink / Industry Setup</span>
+        </div>
+        <div className="flex items-center gap-4 text-xs font-semibold">
+          <Link to="/app" className="text-brand hover:underline">Open workspace</Link>
+          <Link to="/" className="text-secondary hover:text-foreground">Back to website</Link>
+        </div>
       </header>
 
-      <div className="border-b border-border bg-surface px-8 py-4 overflow-hidden">
+      <div className="border-b border-border bg-surface px-6 md:px-8 py-4 overflow-hidden">
         <div className="max-w-[1200px] mx-auto flex gap-4 overflow-x-auto">
-          {steps.map((step) => (
-             <div aria-current={step.id===currentStep ? "step" : undefined} key={step.id} className="flex items-center gap-2 shrink-0">
-                <div className={`text-[11px] font-bold uppercase tracking-widest ${currentStep === step.id ? 'text-brand' : 'text-muted'}`}>{step.id < 10 ? `0${step.id}` : step.id} {step.title}</div>
-                {step.id !== 7 && <div className="w-8 h-px bg-border mx-2"></div>}
-             </div>
-          ))}
+          {steps.map((step) => {
+            const isDone = step.id < currentStep;
+            const isCurrent = step.id === currentStep;
+            return (
+              <div aria-current={isCurrent ? "step" : undefined} key={step.id} className="flex items-center gap-2 shrink-0">
+                <div className={`text-[11px] font-bold uppercase tracking-widest ${isCurrent ? 'text-brand' : isDone ? 'text-foreground' : 'text-muted'}`}>
+                  {isDone ? '✓ ' : ''}{step.id < 10 ? `0${step.id}` : step.id} {step.title}
+                </div>
+                {step.id !== 7 && <div className={`w-8 h-px mx-2 ${isDone ? 'bg-brand' : 'bg-border'}`}></div>}
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      <div className="flex-1 max-w-[1200px] w-full mx-auto p-8 lg:p-12 mt-4">
+      <div className="flex-1 max-w-[1200px] w-full mx-auto p-6 md:p-10">
         <div className="flex flex-col h-full">
           <div className="flex-1">
             {renderStep()}
           </div>
           
           {currentStep < 7 && (
-            <div className="mt-16 pt-6 border-t border-border flex justify-between items-center max-w-4xl">
+            <div className="mt-12 pt-6 border-t border-border flex justify-between items-center max-w-4xl">
               {currentStep > 1 ? (
-                <button onClick={() => setCurrentStep(s => s - 1)} className="px-6 py-2.5 text-secondary hover:text-foreground transition-colors text-sm font-bold flex items-center">
-                  <ArrowLeft className="w-4 h-4 mr-2" /> Back
+                <button type="button" onClick={() => setCurrentStep(s => s - 1)} className="ws-btn ws-btn--secondary">
+                  <ArrowLeft className="w-4 h-4" /> Back
                 </button>
               ) : <div></div>}
               
-              <button onClick={handleNext} className="px-8 py-3 bg-brand text-white hover:bg-brand/90 transition-colors rounded-sm text-sm font-bold flex items-center">
-                Continue <ArrowRight className="w-4 h-4 ml-2" />
+              <button type="button" onClick={handleNext} className="ws-btn ws-btn--primary">
+                Continue →
               </button>
             </div>
           )}
         </div>
       </div>
+
+      <ConfirmationDialog
+        open={confirmDemo}
+        title="Overwrite current facility data?"
+        message="Loading the demonstration industry (Kovai Polymer Systems) will replace your existing onboarding entries in local storage."
+        confirmLabel="Load Demo Industry"
+        onConfirm={() => {
+          loadDemo();
+          setConfirmDemo(false);
+        }}
+        onCancel={() => setConfirmDemo(false)}
+      />
     </div>
   );
 };

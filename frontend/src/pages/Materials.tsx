@@ -72,7 +72,7 @@ export const Materials = () => {
         <button onClick={startNew} className="bg-brand text-white px-4 py-2 rounded-sm text-sm font-bold hover:bg-brand/90 transition-colors">+ Add Material</button>
       </div>
 
-      <div className="bg-white border border-border rounded-sm overflow-hidden">
+      <div className="bg-background border border-border rounded-sm overflow-hidden">
         <table className="w-full text-left text-sm">
           <thead className="bg-surface border-b border-border">
             <tr>
