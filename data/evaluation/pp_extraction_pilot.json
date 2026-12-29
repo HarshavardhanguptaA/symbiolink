@@ -1,0 +1,41 @@
+[
+  {
+    "id": "recycling-method",
+    "source": "https://www.mdpi.com/2071-1050/13/19/11085",
+    "doi": "10.3390/su131911085",
+    "locator": "Section 2.1, Material Preparation",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "text_kind": "paraphrase followed by a verbatim sentence",
+    "text": "The study used polypropylene grade PP-6331. It recycled the polypropylene up to five times by repeating plasticization, injection molding and crushing. The Raw-PP (pellets) and Tr-PP (granules) were dried for 4 h at 80 °C before use.",
+    "expected": {
+      "extract": "Polypropylene. Drying at 80 °C for 4 h as preparation. Repeated plasticization, injection molding and crushing as the recycling sequence, with up to five cycles. Reprocessed polypropylene granules.",
+      "abstain": "Specific waste origin or sprues, end-use application, measured property changes and suitability constraints."
+    }
+  },
+  {
+    "id": "measured-flow",
+    "source": "https://www.mdpi.com/2673-4591/92/1/88",
+    "doi": "10.3390/engproc2025092088",
+    "locator": "Section 3, Results and Discussion, Figures 5 and 12",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "text_kind": "paraphrase",
+    "text": "In the polypropylene recycling trials, melt flow index rose with the number of recycling cycles. Peak nozzle pressure fell as the cycle count increased.",
+    "expected": {
+      "extract": "Polypropylene. Melt flow index increased and peak nozzle pressure decreased as recycling cycles increased.",
+      "abstain": "Specific waste origin, pretreatment, exact recycling operations, output form, end-use application, numerical measurements and suitability constraints."
+    }
+  },
+  {
+    "id": "caption-only",
+    "source": "https://www.mdpi.com/2673-4591/92/1/88",
+    "doi": "10.3390/engproc2025092088",
+    "locator": "Figure 14 caption, without the figure",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "text_kind": "verbatim caption text",
+    "text": "Relationship between number of recycling cycles and impact strength.",
+    "expected": {
+      "extract": "No extractable facts in the current schema. The caption names a variable without reporting a change.",
+      "abstain": "Material, waste, treatment, transformation, output, application, property changes and suitability constraints."
+    }
+  }
+]

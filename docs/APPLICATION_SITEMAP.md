@@ -27,7 +27,9 @@ Keep / for landing and /onboarding for setup. /app is the shell. Preserve curren
 
 - Material Library — `/app/library`
 - Manufacturing Process Library — `/app/library?tab=processes`
+- Industry data — `/app/industry-data`
 - Research and Evidence — `/app/evidence`
+- Paper review — `/app/scientific-evidence/review`
 
 ## Management
 

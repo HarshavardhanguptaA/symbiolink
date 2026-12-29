@@ -1,50 +1,23 @@
-from fastapi import APIRouter, HTTPException, Request
+import sqlite3
+
+from fastapi import APIRouter, HTTPException, Request, Response
+
 from app.models.recommendation import RecommendationRequest
-from app.matching_engine import run_matching_engine
-from app.firebase import read_collection
+from app.services.paper_reviews import SESSION_COOKIE, approved_findings
+from app.services.recommendation_orchestrator import generate_recommendation
 
 router = APIRouter()
 
-_cached_db_data = {}
-
-@router.post("/recommend")
-def get_recommendation(profile: RecommendationRequest):
-    global _cached_db_data
-    try:
-        if not _cached_db_data:
-            _cached_db_data = {
-                "transformation_pathways": read_collection("transformation_pathways"),
-                "evidence_records": read_collection("evidence_records"),
-                "application_requirements": read_collection("application_requirements")
-            }
-            
-        profile_dict = profile.model_dump()
-        from app.services.recommendation_orchestrator import generate_recommendation
-        result = generate_recommendation(profile_dict, _cached_db_data)
-        
-        # Check if recommendations were generated
-        if not result.get("recommendations"):
-            raise HTTPException(status_code=404, detail="No viable recommendation found")
-            
-        # Handle empty research due to rate limiting or failure
-        if result["research"].get("papers_considered", 0) == 0:
-            result["research"]["research_available"] = False
-            result["research"]["status"] = "OpenAlex retrieval failed or rate limited"
-        else:
-            result["research"]["research_available"] = True
-            result["research"]["status"] = "success"
-            
-        return result
-    except HTTPException as he:
-        raise he
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
 @router.get("/evidence")
-def get_all_evidence():
+def get_all_evidence(request: Request, response: Response):
+    response.headers["Cache-Control"] = "no-store"
     try:
-        evidence = read_collection("evidence_records")
-        return evidence
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        return approved_findings(request.cookies.get(SESSION_COOKIE))
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        raise HTTPException(status_code=503, detail="Approved paper findings unavailable") from exc
 
+
+@router.post("/recommend")
+def get_recommendation(profile: RecommendationRequest, request: Request, response: Response):
+    return generate_recommendation(profile.model_dump(), approved=get_all_evidence(request, response))

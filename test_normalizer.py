@@ -257,3 +257,4 @@ if fail_count == 0:
 else:
     print(f"  {fail_count} FAILURE(S)")
 print(sep)
+raise SystemExit(bool(fail_count))

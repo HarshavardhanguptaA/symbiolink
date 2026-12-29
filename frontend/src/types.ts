@@ -72,13 +72,25 @@ export interface IndustryProfileState {
   material_demands: MaterialDemand[];
 }
 
+export interface ApprovedFinding {
+  _id: string;
+  label: string;
+  title: string;
+  summary: string;
+  url: string;
+  doi: string;
+  locator: string;
+}
+
+export interface RecommendationCandidate {
+  pathway_id: string;
+  pathway_name: string;
+  compatibility_status: string;
+  explanation: string;
+  research_evidence: ApprovedFinding[];
+}
+
 export interface ApiResponse {
-  industry: string;
-  process: string;
-  material: string;
-  waste_type: string;
-  quantity_kg_month: number;
-  location: string;
-  recommendations: any[];
-  evidence_conflicts: any[];
+  recommendations: RecommendationCandidate[];
+  reason: string | null;
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { AlertCircle, CheckCircle2, ChevronRight, Info, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, ChevronRight, Info, Loader2 } from "lucide-react";
 
 export interface BreadcrumbItem {
   label: string;
@@ -53,17 +53,23 @@ export function MetricCard({
   sublabel,
   to,
   accent = false,
+  icon,
 }: {
   label: string;
   value: string | number;
   sublabel?: string;
   to?: string;
   accent?: boolean;
+  icon?: ReactNode;
 }) {
   const inner = (
     <div className={`ws-metric ${accent ? "ws-metric--accent" : ""}`}>
-      <span className="ws-metric__label">{label}</span>
+      <div className="ws-metric__top">
+        <span className="ws-metric__icon" aria-hidden="true">{icon}</span>
+        {to && <ArrowUpRight className="ws-metric__arrow" size={16} aria-hidden="true" />}
+      </div>
       <strong className="ws-metric__value">{value}</strong>
+      <span className="ws-metric__label">{label}</span>
       {sublabel && <span className="ws-metric__sub">{sublabel}</span>}
     </div>
   );

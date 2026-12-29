@@ -2,12 +2,12 @@
 
 SymbioLink helps manufacturing MSMEs investigate internal recovery and external uses for post-industrial waste. The first scope covers plastic processing. Engineering and material validation are required before implementation.
 
-**Prototype only. Use isolated demo data.** Onboarding saves locally. Development mode blocks network registration. Internal PP recommendations contain hardcoded claims. External results do not verify the selected receiver. See [release blockers](docs/SECURITY_AND_PRIVACY.md) before running the app.
+**Prototype. Use isolated demo data.** Onboarding saves locally. The classroom pilot uses approved paper findings to propose a conditional trial for polypropylene injection-molding scrap. Receiver suitability and lot-level feasibility require separate validation. See the [college demo guide](docs/COLLEGE_DEMO.md) for the local walkthrough and [release blockers](docs/SECURITY_AND_PRIVACY.md) for deployment scope.
 
 ## Current system
 
 - frontend/ contains the React, TypeScript, Vite and Tailwind interface with browser profile storage.
-- backend/app/ serves FastAPI recommendation, evidence and network endpoints over Firebase Admin and Firestore. Matching uses heuristic scores and stored demo evidence. The OpenAlex, BM25, BGE and Ollama/Qwen research pipeline is separate.
+- backend/app/ serves FastAPI recommendations and paper reviews from local data and SQLite. Optional receiver lookups use Firebase Admin and Firestore. The classroom extraction step uses local Ollama and curated public paper passages.
 - data/seed/ contains historical Firestore scripts. Do not run these as setup. Preserve original process documents, including injection_molding and extrusion. Keep indian_plastic_waste statistics separate from process evidence.
 - [Phase 1 contracts](data/README.md) are offline Pydantic models and examples. The active API still accepts the legacy six-field request.
 
@@ -17,13 +17,13 @@ Start with the [project blueprint and full document index](docs/PROJECT_BLUEPRIN
 
 ## Local checks
 
-Use Python 3.11 with Pydantic 2.7+ and Node 24 as a starting point. From the root, run each group separately. The normalizer script prints its own summary even on failure.
+Use Python 3.11 with Pydantic 2.7+ and Node 24 as a starting point. From the root, run each group separately.
 
 ~~~sh
 python -m unittest discover -s data/validation
 python test_normalizer.py
 cd backend
-python -m unittest app.services.test_query_generator
+python -m unittest app.routes.test_paper_approvals app.routes.test_paper_drafts app.routes.test_industry_data app.services.test_evidence_extractor app.services.test_query_generator
 ~~~
 
 ~~~sh
@@ -33,4 +33,4 @@ npm run lint
 npm run build
 ~~~
 
-For isolated integration install backend/requirements.txt in a virtual environment. Review the root and frontend environment templates. Configure a disposable Firebase project with isolated credentials outside source control and verify the target before startup. Never rely on shared CLI credentials. From backend run python -m uvicorn app.main:app on port 8000. From frontend run npm run dev. Vite proxies /api to the local server. Health is GET /health on the backend. Live research scripts require separate model or network access.
+Install `backend/requirements.txt` in a virtual environment. Follow the [college demo guide](docs/COLLEGE_DEMO.md) to run the approval and recommendation flow without Firebase credentials. For separate network integration, use a disposable Firebase project with isolated credentials outside source control. Vite proxies `/api` to the local server. Health is `GET /health` on the backend.

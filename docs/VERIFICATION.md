@@ -30,3 +30,10 @@ The subsequent local run used Vite on port 5173 and FastAPI on port 8000. Health
 All 11 existing frontend routes responded. Browser checks covered the seven onboarding steps, dashboard, profile, products, materials, waste streams, settings, evidence, the static PP recovery example and an HDPE exchange result. Onboarding saved locally. Development network registration now rejects writes before opening Firestore. Narrow-screen navigation, landing links, recommendation rendering and API probes were corrected during this run.
 
 The production build, TypeScript checks, three query-generator tests and eight schema tests passed. Lint reported five warnings. The two baseline normalizer failures remain. Receiver-specific compatibility and live OpenAlex, BGE and Ollama inference remain open for later verification.
+
+## College demo verification
+
+- Live Ollama extraction reproduced all seven staged findings across two papers. The [rehearsal command](COLLEGE_DEMO.md) then loaded the regenerated drafts into the API and checked approval order, paper URLs, browser and material isolation, and withdrawal with a temporary SQLite database.
+- In a separate browser session, approving Reprocessing and Melt flow index produced one conditional PP trial with both publisher links. Withdrawing the test approvals removed the recommendation. The presentation session remained at Pending review.
+- The backend ran in offline demo mode with receiver lookup disabled. The presentation starts through the documented loopback commands.
+- All 26 data and backend unit tests passed. The legacy normalizer passed all 27 checks after recovering the source-confirmed processing step and retaining genuine preparation. Frontend lint and build completed with lint and bundle-size warnings.

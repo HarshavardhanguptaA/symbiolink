@@ -19,6 +19,7 @@ P0 is required before pilot, P1 improves exploration and repeat use, P2 depends 
 |Material Library|Engineer — Inspect grade-specific facts|Family and grade search, property ranges, method filter|Compare conditions → process tab|Verified properties|No verified measurement|Planned|P1|
 |Manufacturing Process Library|Engineer — Review process requirements|Process search, waste classes, constraints|Select waste → explorer|Process catalog|Request process review|Planned|P1|
 |Research and Evidence|Reviewer — Audit claim sources|Claim list, DOI, grade and quality filters, locator drawer|Inspect limitations → detail|Rights-filtered evidence, optional hybrid search|No supporting record|Collection fetch|P0|
+|Industry data|Student or reviewer — Inspect public manufacturer figures|Manufacturer filter, historical metrics, reported units and source links|Filter observations → open source|Read-only public observations CSV endpoint|Dataset unavailable with retry|Local CSV|P1|
 |Saved Recommendations|Planner — Revisit decisions|Saved list, tag and version filters|Reopen or rerun → detail|Tenant snapshots|Save a decision|Planned|P1|
 |Validation and Feedback|Reviewer — Record technical disposition|Assessment, lab method, results, trial notes, decision, outcome|Append review → saved history|Validation and feedback log|Begin assessment|Console demo only|P0|
 |Impact and Analytics|Manager — Measure realized recovery|Period, baseline, unit, confirmed mass and costs table|Inspect basis → validation|Confirmed outcomes and ledger|Await verified outcomes|Planned|P2|

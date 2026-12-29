@@ -7,7 +7,7 @@ router = APIRouter()
 
 @router.post("/register")
 def register_to_network(profile: Dict[str, Any]):
-    if settings.app_env == "development":
+    if settings.app_env == "development" or settings.offline_demo:
         raise HTTPException(status_code=403, detail="Local development is read-only")
     db = get_db()
     if not db:
@@ -23,6 +23,8 @@ def register_to_network(profile: Dict[str, Any]):
 
 @router.get("/demands")
 def get_network_demands():
+    if settings.offline_demo:
+        return []
     db = get_db()
     if not db:
         # Return mocked data if firestore fails

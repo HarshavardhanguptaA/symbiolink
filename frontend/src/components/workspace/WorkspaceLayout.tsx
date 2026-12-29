@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import type { ComponentType } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   BookOpen,
   Box,
   Cpu,
+  Database,
   Factory,
   FileText,
+  FlaskConical,
   Layers,
   Layers3,
   LayoutDashboard,
@@ -26,7 +29,7 @@ interface NavItem {
   label: string;
   to: string;
   aliases?: string[];
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: ComponentType<{ size?: number; className?: string }>;
 }
 
 interface NavGroup {
@@ -108,10 +111,20 @@ const navGroups: NavGroup[] = [
         icon: BookOpen,
       },
       {
+        label: "Industry data",
+        to: "/app/industry-data",
+        icon: Database,
+      },
+      {
         label: "Scientific evidence",
         to: "/app/scientific-evidence",
         aliases: ["/app/evidence"],
         icon: FileText,
+      },
+      {
+        label: "Paper review",
+        to: "/app/scientific-evidence/review",
+        icon: FlaskConical,
       },
     ],
   },
@@ -128,18 +141,7 @@ const navGroups: NavGroup[] = [
 ];
 
 function isNavItemActive(pathname: string, item: NavItem): boolean {
-  if (item.to === "/app") {
-    return pathname === "/app" || pathname === "/app/";
-  }
-  if (pathname === item.to || pathname.startsWith(item.to + "/")) {
-    return true;
-  }
-  if (item.aliases) {
-    return item.aliases.some(
-      (a) => pathname === a || pathname.startsWith(a + "/"),
-    );
-  }
-  return false;
+  return item.to === pathname || (item.aliases?.includes(pathname) ?? false);
 }
 
 function getCurrentPageLabel(pathname: string): string {
@@ -154,28 +156,36 @@ function getCurrentPageLabel(pathname: string): string {
 export function WorkspaceLayout() {
   const { pathname, search } = useLocation();
   const { profile } = useProfile();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenu = useRef<HTMLDialogElement>(null);
+  const currentPath = pathname.replace(/\/$/, "");
+  const closeMenu = () => mobileMenu.current?.close();
 
-  const currentLabel = getCurrentPageLabel(pathname);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 961px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) mobileMenu.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  const currentLabel = getCurrentPageLabel(currentPath);
   const isDemoCompany = profile.company_name === "Kovai Polymer Systems";
 
-  const sidebarContent = (
+  const sidebarContent = (mobile = false) => (
     <div className="ws-sidebar__inner">
       <div className="ws-sidebar__brand">
-        <Link to="/app" className="ws-brand-link" onClick={() => setMobileOpen(false)}>
+        <Link to="/app" className="ws-brand-link" onClick={closeMenu}>
           <span className="ws-brand-mark" aria-hidden="true">
             <Layers3 size={18} />
           </span>
           <span>SymbioLink</span>
         </Link>
-        <button
-          type="button"
-          className="ws-sidebar__close"
-          onClick={() => setMobileOpen(false)}
-          aria-label="Close navigation"
-        >
-          <X size={18} />
-        </button>
+        {mobile && (
+          <button type="button" className="ws-sidebar__close" onClick={closeMenu} aria-label="Close navigation">
+            <X size={18} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <nav className="ws-sidebar__nav" aria-label="Workspace navigation">
@@ -184,16 +194,16 @@ export function WorkspaceLayout() {
             <div className="ws-nav-group__label">{group.group}</div>
             {group.items.map((item) => {
               const Icon = item.icon;
-              const active = isNavItemActive(pathname, item);
+              const active = isNavItemActive(currentPath, item);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
                   aria-current={active ? "page" : undefined}
                   className={`ws-nav-item ${active ? "is-active" : ""}`}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMenu}
                 >
-                  <Icon size={16} />
+                  <Icon size={16} aria-hidden="true" />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -208,14 +218,9 @@ export function WorkspaceLayout() {
           <div className="ws-facility-card__name">
             {profile.company_name || "No facility profile"}
           </div>
-          {isDemoCompany && (
-            <div style={{ marginTop: "0.4rem" }}>
-              <StatusIndicator tone="demo">Demo Profile</StatusIndicator>
-            </div>
-          )}
         </div>
-        <Link to="/" className="ws-back-website">
-          <ArrowLeft size={14} />
+        <Link to="/" className="ws-back-website" onClick={closeMenu}>
+          <ArrowLeft size={14} aria-hidden="true" />
           <span>Back to website</span>
         </Link>
       </div>
@@ -228,21 +233,17 @@ export function WorkspaceLayout() {
         Skip to content
       </a>
 
-      <aside className="ws-sidebar ws-sidebar--desktop">{sidebarContent}</aside>
-
-      {mobileOpen && (
-        <div
-          className="ws-sidebar-backdrop"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-      <aside
-        className={`ws-sidebar ws-sidebar--mobile ${mobileOpen ? "is-open" : ""}`}
-        aria-label="Mobile workspace navigation"
+      <aside className="ws-sidebar ws-sidebar--desktop">{sidebarContent()}</aside>
+      <dialog
+        ref={mobileMenu}
+        className="ws-sidebar ws-sidebar--mobile"
+        aria-label="Workspace menu"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
       >
-        {sidebarContent}
-      </aside>
+        {sidebarContent(true)}
+      </dialog>
 
       <div className="ws-main-col">
         <header className="ws-topbar">
@@ -250,15 +251,16 @@ export function WorkspaceLayout() {
             <button
               type="button"
               className="ws-mobile-trigger"
-              onClick={() => setMobileOpen(true)}
+              onClick={() => mobileMenu.current?.showModal()}
               aria-label="Open workspace menu"
+              aria-haspopup="dialog"
             >
               <Menu size={18} />
             </button>
             <Breadcrumbs
               items={[
                 { label: "Workspace", to: "/app" },
-                ...(pathname !== "/app" ? [{ label: currentLabel }] : []),
+                { label: currentLabel },
               ]}
             />
           </div>
@@ -266,7 +268,7 @@ export function WorkspaceLayout() {
             {isDemoCompany && (
               <StatusIndicator tone="demo">Demo mode</StatusIndicator>
             )}
-            <Link to="/onboarding" className="ws-topbar__link">
+            <Link to="/onboarding" className="ws-topbar__link ws-topbar__onboarding">
               Onboarding
             </Link>
             <Link to="/" className="ws-topbar__link">

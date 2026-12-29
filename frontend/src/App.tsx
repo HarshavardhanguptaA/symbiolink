@@ -28,6 +28,8 @@ import { InternalRecovery } from "./pages/workspace/InternalRecovery";
 import { ExternalReuse } from "./pages/workspace/ExternalReuse";
 import { WorkspaceMarketplace } from "./pages/workspace/WorkspaceMarketplace";
 import { MaterialDemands } from "./pages/workspace/MaterialDemands";
+import { IndustryData } from "./pages/workspace/IndustryData";
+import { PaperReview } from "./pages/workspace/PaperReview";
 
 function ScrollManager() {
   const { pathname } = useLocation();
@@ -76,7 +78,9 @@ function App() {
             <Route path="marketplace" element={<WorkspaceMarketplace />} />
             <Route path="material-library" element={<Library />} />
             <Route path="library" element={<Library />} />
+            <Route path="industry-data" element={<IndustryData />} />
             <Route path="scientific-evidence" element={<Evidence />} />
+            <Route path="scientific-evidence/review" element={<PaperReview />} />
             <Route path="evidence" element={<Evidence />} />
             <Route path="settings" element={<Settings />} />
           </Route>

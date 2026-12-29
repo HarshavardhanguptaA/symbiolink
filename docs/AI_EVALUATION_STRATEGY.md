@@ -23,6 +23,8 @@ Curate permissioned, de-identified cases with frozen request, evidence, receiver
 
 ## Measurement
 
+The [polypropylene extraction pilot](PP_EXTRACTION_PILOT.md) is a small offline check of the existing local extractor on public passages. The industrial decision evaluation below requires its own reviewed fixtures.
+
 At candidate level identify tuples by path, application and target. Report conditional reviews separately. Precision = correct returned / returned. Recall = correct returned / eligible gold. At fixed preregistered K use hits in first K divided by K and by eligible gold respectively. NDCG@K divides sum of reviewed gains discounted by log2(rank+1) by the ideal sum. Define gains with reviewers before testing. Report undefined denominators separately.
 
 Measure four-state accuracy over labelled tuples and confusion by class. False-positive rate = erroneous positives / gold negatives. Constraint violation rate = returned proposals violating any mandatory rule / returned proposals. Attribution accuracy = correctly supported claim-source pairs / cited pairs. Unsupported claim rate = unsupported technical claims / technical claims including uncited claims. Appropriate abstention = correct abstentions / cases requiring abstention. Also report unnecessary abstentions and wrong no_match reasons.

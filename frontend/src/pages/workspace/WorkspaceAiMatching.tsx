@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useProfile } from "../../context/ProfileContext";
 import { analyzeWaste } from "../../services/api";
+import type { RecommendationCandidate } from "../../types";
+import { ApprovedPaperFindings } from "../../components/ApprovedPaperFindings";
 import { classifyMaterialScope, SUPPORTED_POLYMERS } from "../../utils/materialScope";
 import {
   PrimaryButton,
@@ -41,6 +43,8 @@ interface EvidenceRecord {
   authors?: string[];
   publication_year?: number;
   doi?: string;
+  url?: string;
+  locator?: string;
   materials?: string[];
   key_findings?: string[];
   limitations?: string[];
@@ -59,7 +63,7 @@ export function WorkspaceAiMatching({
 }: {
   initialTab?: TabId;
 }) {
-  const { profile } = useProfile();
+  const { profile, loadDemo } = useProfile();
   const [params, setParams] = useSearchParams();
   const modeParam = params.get("mode");
   const wasteParam = params.get("waste_id") || "";
@@ -78,7 +82,8 @@ export function WorkspaceAiMatching({
     "idle" | "loading" | "ready" | "error"
   >("idle");
   const [analysisError, setAnalysisError] = useState("");
-  const [recommendations, setRecommendations] = useState<any[]>([]);
+  const [recommendations, setRecommendations] = useState<RecommendationCandidate[]>([]);
+  const [analysisReason, setAnalysisReason] = useState<string | null>(null);
   const [history, setHistory] = useState<AnalysisHistoryEntry[]>(() => {
     try {
       const saved = sessionStorage.getItem("symbiolink_analysis_history");
@@ -145,7 +150,7 @@ export function WorkspaceAiMatching({
     try {
       const res = await analyzeWaste({
         industry: profile.industry_sector || "Plastic Manufacturing",
-        process: activeWaste.source_process || "Injection Molding",
+        process: activeWaste.source_process,
         material: scope.normalizedFamily || activeWaste.material,
         waste_type: activeWaste.physical_form || activeWaste.name,
         quantity_kg_month: Number(activeWaste.quantity) || 0,
@@ -153,6 +158,7 @@ export function WorkspaceAiMatching({
       });
       const list = Array.isArray(res?.recommendations) ? res.recommendations : [];
       setRecommendations(list);
+      setAnalysisReason(res.reason);
       setAnalysisStatus("ready");
 
       const entry: AnalysisHistoryEntry = {
@@ -224,7 +230,7 @@ export function WorkspaceAiMatching({
       <WorkspacePageHeader
         section="Intelligence"
         title="AI Matching"
-        description="Evaluate internal recovery and external reuse compatibility using deterministic rules, backend pathway checks, and stored scientific evidence. Supported pilot scope: PP, HDPE, LDPE, PET, PVC."
+        description="Evaluate a polypropylene injection-molding recovery trial using approved paper findings."
         actions={
           <Link to="/app/waste-streams" className="ws-btn ws-btn--secondary">
             Manage waste streams
@@ -235,9 +241,10 @@ export function WorkspaceAiMatching({
       {profile.waste_streams.length === 0 ? (
         <WorkspaceEmpty
           title="No waste streams recorded"
-          description="Record at least one waste stream in your facility profile or complete onboarding before running compatibility analysis."
+          description="Load the sample polypropylene stream or record one in your facility profile."
           action={
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
+              {!profile.company_name && <PrimaryButton onClick={loadDemo}>Load demo facility</PrimaryButton>}
               <Link to="/app/waste-streams" className="ws-btn ws-btn--primary">
                 Record waste stream
               </Link>
@@ -414,8 +421,9 @@ export function WorkspaceAiMatching({
               )}
               {analysisStatus === "ready" && recommendations.length === 0 && (
                 <WorkspaceEmpty
-                  title="No verified pathways returned"
-                  description="The backend abstained or returned zero pathways for this lot. Missing process or contamination evidence prevents automatic ranking."
+                  title="No recommendation"
+                  description={analysisReason ?? "Approved findings are unavailable for this stream."}
+                  action={<Link className="underline" to="/app/scientific-evidence/review">Open paper review</Link>}
                 />
               )}
               {analysisStatus === "ready" && recommendations.length > 0 && (
@@ -428,13 +436,11 @@ export function WorkspaceAiMatching({
                       Rule-based Prototype Output
                     </StatusIndicator>
                   </div>
-                  {recommendations.map((rec, idx) => (
-                    <div key={idx} className="ws-panel space-y-2">
+                  {recommendations.map((rec) => (
+                    <div key={rec.pathway_id} className="ws-panel space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <h3 className="text-base font-bold">
-                          {rec.pathway_name ||
-                            rec.target_application ||
-                            "Candidate Pathway"}
+                          {rec.pathway_name}
                         </h3>
                         <StatusIndicator tone="neutral">
                           {rec.compatibility_status || "Engineering review required"}
@@ -444,13 +450,7 @@ export function WorkspaceAiMatching({
                         {rec.explanation ||
                           "Requires sample testing and process-engineering validation."}
                       </p>
-                      {Array.isArray(rec.evidence_ids) &&
-                        rec.evidence_ids.length > 0 && (
-                          <div className="text-xs text-secondary">
-                            <strong>Evidence IDs:</strong>{" "}
-                            {rec.evidence_ids.join(", ")}
-                          </div>
-                        )}
+                      <ApprovedPaperFindings findings={rec.research_evidence} />
                     </div>
                   ))}
                 </div>
@@ -478,16 +478,22 @@ export function WorkspaceAiMatching({
               </p>
               {analysisStatus === "ready" && recommendations.length > 0 ? (
                 <div className="space-y-2">
-                  {recommendations.map((r, i) => (
+                  {recommendations.map((r) => (
                     <div
-                      key={i}
+                      key={r.pathway_id}
                       className="p-3 border border-border rounded bg-background text-sm"
                     >
-                      <strong>{r.pathway_name || r.target_application}</strong>
+                      <strong>{r.pathway_name}</strong>
                       <p className="text-secondary mt-1">{r.explanation}</p>
+                      <ApprovedPaperFindings findings={r.research_evidence} />
                     </div>
                   ))}
                 </div>
+              ) : analysisStatus === "ready" ? (
+                <WorkspaceEmpty
+                  title="No recommendation"
+                  description={analysisReason ?? "Approved findings are unavailable for this stream."}
+                />
               ) : (
                 <SecondaryButton
                   onClick={runAnalysis}
@@ -597,6 +603,7 @@ export function WorkspaceAiMatching({
                       <h3 className="text-base font-bold">
                         {ev.title || "Untitled evidence record"}
                       </h3>
+                      {ev.url && <a className="text-sm underline" href={ev.url} target="_blank" rel="noreferrer">{ev.locator || "Source paper"}</a>}
                       {ev.key_findings && ev.key_findings.length > 0 && (
                         <p className="text-sm text-secondary">
                           {ev.key_findings[0]}

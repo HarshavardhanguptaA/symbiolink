@@ -5,5 +5,5 @@ class RecommendationRequest(BaseModel):
     process: str = Field(..., description="The manufacturing process")
     material: str = Field(..., description="The material being processed")
     waste_type: str = Field(..., description="Description of the waste generated")
-    quantity_kg_month: float = Field(..., description="Quantity of waste in kg per month")
+    quantity_kg_month: float = Field(..., allow_inf_nan=False, description="Quantity of waste in kg per month")
     location: str = Field(..., description="Location of the MSME")

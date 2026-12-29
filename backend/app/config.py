@@ -50,6 +50,7 @@ class Settings(BaseSettings):
 
     # App
     app_env: str = Field(default="development")
+    offline_demo: bool = False
     log_level: str = Field(default="INFO")
 
 

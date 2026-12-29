@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { PageHeader } from "../components/Editorial";
+import { Action, PageHeader } from "../components/Editorial";
 type RecordRow = {
   _id: string;
   title?: string;
@@ -50,9 +50,11 @@ export function Evidence() {
   return (
     <>
       <PageHeader section="Knowledge" title="Scientific evidence">
-        Inspect the studies cited by stored pathways and the limits of their
-        applicability.
+        Inspect the source papers and limitations for findings approved in this browser.
       </PageHeader>
+      <Action to="/app/scientific-evidence/review" quiet>
+        Review paper findings
+      </Action>
       <div className="filters">
         <label>
           Search studies
@@ -79,7 +81,7 @@ export function Evidence() {
           </button>
         </p>
       ) : !results.length ? (
-        <p>No matching studies.</p>
+        <p>No matching approved findings.</p>
       ) : (
         results.map((r) => (
           <article className="study" key={r._id}>
@@ -88,6 +90,7 @@ export function Evidence() {
               {r.publication_year || "Year unavailable"}
             </small>
             <h2>{r.title || "Untitled record"}</h2>
+            {r.key_findings?.[0] && <p>{r.key_findings[0]}</p>}
             <p>{r.authors?.join(", ")}</p>
             <button className="textlink" onClick={() => setFocus(r)}>
               Inspect study ↗
@@ -129,8 +132,7 @@ export function Evidence() {
               </section>
             ))}
             <p>
-              Stored source record. Facility-specific engineering validation
-              required.
+              Approved paper finding. Facility-specific engineering validation required.
             </p>
             {focus.doi && /^10\.\d+\//.test(focus.doi) ? (
               <a

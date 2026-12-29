@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useProfile } from "../context/ProfileContext";
 import { analyzeWaste } from "../services/api";
+import type { RecommendationCandidate } from "../types";
+import { ApprovedPaperFindings } from "../components/ApprovedPaperFindings";
 import type { MarketplaceDemand } from "./Marketplace";
 import {
   Action,
@@ -18,15 +20,6 @@ import {
   SectionLabel,
 } from "../components/MotionAndArtwork";
 
-interface RecommendationCandidate {
-  pathway_name?: string;
-  target_application?: string;
-  compatibility_status?: string;
-  explanation?: string;
-  evidence_ids?: string[];
-  limitations?: string[];
-}
-
 export function AiMatching() {
   const { profile, loadDemo } = useProfile();
   const [params] = useSearchParams();
@@ -39,6 +32,7 @@ export function AiMatching() {
   const [apiStatus, setApiStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [apiError, setApiError] = useState("");
   const [apiResults, setApiResults] = useState<RecommendationCandidate[]>([]);
+  const [analysisReason, setAnalysisReason] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/network/demands")
@@ -65,7 +59,7 @@ export function AiMatching() {
     try {
       const response = await analyzeWaste({
         industry: profile.industry_sector || "Plastic Manufacturing",
-        process: activeWaste.source_process || "Injection Molding",
+        process: activeWaste.source_process,
         material: activeWaste.material,
         waste_type: activeWaste.physical_form || activeWaste.name,
         quantity_kg_month: Number(activeWaste.quantity) || 0,
@@ -75,6 +69,7 @@ export function AiMatching() {
         ? response.recommendations
         : [];
       setApiResults(list);
+      setAnalysisReason(response.reason);
       setApiStatus("ready");
     } catch {
       setApiStatus("error");
@@ -307,32 +302,24 @@ export function AiMatching() {
             <div className="papers">
               <article>
                 <small>Abstention / Empty Result</small>
-                <h3>No verified pathway returned</h3>
-                <p>
-                  The recommendation service returned no pathways for this
-                  stream. Missing process or contamination evidence prevents
-                  automatic ranking.
-                </p>
+                <h3>No recommendation</h3>
+                <p>{analysisReason ?? "Approved findings are unavailable for this stream."}</p>
               </article>
             </div>
           )}
           {apiStatus === "ready" && apiResults.length > 0 && (
             <div className="papers">
               {apiResults.map((rec, idx) => (
-                <article key={idx}>
+                <article key={rec.pathway_id}>
                   <span className="editorial-num">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <small>
                     Prototype Pathway Output · {rec.compatibility_status || "Review required"}
                   </small>
-                  <h3>{rec.pathway_name || rec.target_application || "Candidate Pathway"}</h3>
+                  <h3>{rec.pathway_name}</h3>
                   <p>{rec.explanation || "Requires process-engineering review."}</p>
-                  {rec.evidence_ids && rec.evidence_ids.length > 0 && (
-                    <p style={{ marginTop: "0.5rem", fontSize: "0.84rem" }}>
-                      <strong>Linked evidence IDs:</strong> {rec.evidence_ids.join(", ")}
-                    </p>
-                  )}
+                  <ApprovedPaperFindings findings={rec.research_evidence} />
                 </article>
               ))}
             </div>

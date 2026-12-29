@@ -1,0 +1,54 @@
+[
+  {
+    "id": "huang-peng-2021-material-preparation",
+    "title": "Number of Times Recycled and Its Effect on the Recyclability, Fluidity and Tensile Properties of Polypropylene Injection Molded Parts",
+    "doi": "10.3390/su131911085",
+    "source": "https://www.mdpi.com/2071-1050/13/19/11085",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "locator": "Huang and Peng, 2021 · Section 2.1, Material Preparation",
+    "passage": "The researchers used polypropylene grade PP-6331. They recycled it up to five times through repeated plasticization, injection molding and crushing. They refer to the reprocessed polypropylene granules as Tr-PP. The original pellets and the reprocessed granules were dried at 80 °C for 4 h before use.",
+    "model": "qwen3:4b-instruct",
+    "findings": [
+      {
+        "label": "Material studied",
+        "excerpt": "The researchers used polypropylene grade PP-6331."
+      },
+      {
+        "label": "Preparation",
+        "excerpt": "The original pellets and the reprocessed granules were dried at 80 °C for 4 h before use."
+      },
+      {
+        "label": "Reprocessing",
+        "excerpt": "They recycled it up to five times through repeated plasticization, injection molding and crushing."
+      },
+      {
+        "label": "Recovered form",
+        "excerpt": "They refer to the reprocessed polypropylene granules as Tr-PP."
+      }
+    ]
+  },
+  {
+    "id": "zheng-et-al-2025-flow-results",
+    "title": "Molding Characteristics and Impact Strength of Polypropylene with Different Numbers of Recycling Cycles",
+    "doi": "10.3390/engproc2025092088",
+    "source": "https://www.mdpi.com/2673-4591/92/1/88",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "locator": "Zheng et al., 2025 · Section 3, Figures 5 and 12",
+    "passage": "The researchers studied polypropylene. The melt flow index increased with the number of recycling cycles. Peak nozzle pressure decreased as the number of recycling cycles increased.",
+    "model": "qwen3:4b-instruct",
+    "findings": [
+      {
+        "label": "Material studied",
+        "excerpt": "The researchers studied polypropylene."
+      },
+      {
+        "label": "Melt flow index",
+        "excerpt": "The melt flow index increased with the number of recycling cycles."
+      },
+      {
+        "label": "Peak nozzle pressure",
+        "excerpt": "Peak nozzle pressure decreased as the number of recycling cycles increased."
+      }
+    ]
+  }
+]

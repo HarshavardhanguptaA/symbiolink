@@ -28,6 +28,8 @@ import re
 import copy
 from typing import Any
 
+from ..models.paper_draft import passage_sentences
+
 
 # ── Canonical material lookup ──────────────────────────────────────────────────
 
@@ -85,7 +87,7 @@ _OUTPUT_MATERIAL_CANONICAL: dict[str, str] = {
 
 # Operations that are pre-processing (treatment)
 _TREATMENT_KW = re.compile(
-    r"\b(wash|clean|dry|sort|shred|grind|filter|screen|siev)\w*",
+    r"\b(wash|clean|dry|dried|sort|shred|grind|filter|screen|siev)\w*",
     re.IGNORECASE,
 )
 
@@ -148,7 +150,9 @@ def _snake(key: str) -> str:
     return key.strip("_")
 
 
-def _extract_transformation_from_evidence(evidence_text: str) -> str | None:
+def _extract_transformation_from_evidence(
+    evidence_text: str | None, operation: str | None = None
+) -> str | None:
     """
     Scan evidence_text for an explicit transformation operation.
     Returns the matched sentence fragment, or None if none found.
@@ -157,12 +161,10 @@ def _extract_transformation_from_evidence(evidence_text: str) -> str | None:
         return None
 
     # Split into sentences for finer matching
-    sentences = re.split(r"[.!?]", evidence_text)
-    for sentence in sentences:
-        sentence = sentence.strip()
-        if _TRANSFORM_KW.search(sentence) and not _CHAR_PATTERNS.search(sentence):
-            # Trim to a reasonable length
-            return sentence[:200].strip()
+    for sentence in passage_sentences(evidence_text):
+        operations = {match.group().lower() for match in _TRANSFORM_KW.finditer(sentence)}
+        if operations and (operation is None or operation in operations) and not _CHAR_PATTERNS.search(sentence):
+            return sentence
     return None
 
 
@@ -207,8 +209,16 @@ def _normalize_treatment_transformation(
             ))
             new_transformation = None
 
-            # Try to recover from evidence_text
-            recovered = _extract_transformation_from_evidence(evidence_text)
+            # Prefer a misplaced processing term only when the source confirms it.
+            misplaced = _TRANSFORM_KW.search(new_treatment or "")
+            recovered = None
+            if misplaced and not _TREATMENT_KW.search(new_treatment or ""):
+                recovered = _extract_transformation_from_evidence(evidence_text, misplaced.group().lower())
+                if recovered:
+                    new_treatment = None
+                    flags.append(_flag("treatment", "moved_field", "Source confirms the processing step."))
+            if recovered is None:
+                recovered = _extract_transformation_from_evidence(evidence_text)
             if recovered:
                 flags.append(_flag(
                     "transformation", "extracted_from_source",

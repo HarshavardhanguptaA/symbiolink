@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useProfile } from "../../context/ProfileContext";
 import { classifyMaterialScope } from "../../utils/materialScope";
 import { analyzeWaste } from "../../services/api";
+import type { RecommendationCandidate } from "../../types";
+import { ApprovedPaperFindings } from "../../components/ApprovedPaperFindings";
 import {
   PrimaryButton,
   StatusIndicator,
@@ -18,7 +20,8 @@ export function InternalRecovery() {
     () => profile.waste_streams[0]?.id || "",
   );
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const [results, setResults] = useState<any[]>([]);
+  const [results, setResults] = useState<RecommendationCandidate[]>([]);
+  const [analysisReason, setAnalysisReason] = useState<string | null>(null);
 
   const activeWaste =
     profile.waste_streams.find((w) => w.id === selectedId) ||
@@ -37,13 +40,14 @@ export function InternalRecovery() {
     try {
       const res = await analyzeWaste({
         industry: profile.industry_sector || "Plastic Manufacturing",
-        process: activeWaste.source_process || "Injection Molding",
+        process: activeWaste.source_process,
         material: scope.normalizedFamily || activeWaste.material,
         waste_type: activeWaste.physical_form || activeWaste.name,
         quantity_kg_month: Number(activeWaste.quantity) || 0,
         location: profile.location || "Unspecified",
       });
       setResults(Array.isArray(res?.recommendations) ? res.recommendations : []);
+      setAnalysisReason(res.reason);
       setStatus("ready");
     } catch {
       setStatus("error");
@@ -155,23 +159,25 @@ export function InternalRecovery() {
           )}
           {status === "ready" && results.length === 0 && (
             <WorkspaceEmpty
-              title="No valid internal recovery pathway returned"
-              description="No internal reprocessing pathway was returned for this lot. Complete missing contamination/process details or consult a polymer engineer."
+              title="No recommendation"
+              description={analysisReason ?? "Approved findings are unavailable for this stream."}
+              action={<Link className="underline" to="/app/scientific-evidence/review">Open paper review</Link>}
             />
           )}
           {status === "ready" && results.length > 0 && (
             <div className="space-y-3">
-              {results.map((r, i) => (
-                <div key={i} className="ws-panel space-y-2">
+              {results.map((r) => (
+                <div key={r.pathway_id} className="ws-panel space-y-2">
                   <div className="flex items-center justify-between">
                     <h3 className="text-base font-bold">
-                      {r.pathway_name || r.target_application || "Internal Pathway"}
+                      {r.pathway_name}
                     </h3>
                     <StatusIndicator tone="info">
                       Sample Testing &amp; Engineering Approval Required
                     </StatusIndicator>
                   </div>
                   <p className="text-sm text-secondary">{r.explanation}</p>
+                  <ApprovedPaperFindings findings={r.research_evidence} />
                 </div>
               ))}
             </div>

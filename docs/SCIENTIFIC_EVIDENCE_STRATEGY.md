@@ -14,6 +14,8 @@ No collection job runs in Phase 1. Treat the following as candidate channels sub
 
 ## Publication procedure
 
+The [local paper review page](PAPER_REVIEW.md) stages sentence-based findings from two public polypropylene publications. Source checks and explicit approvals apply to a specific draft revision and browser session. Only current approvals can support the local conditional trial. Production publication follows the release procedure below.
+
 1. Discover by family, aliases, grade, process, waste and application. Log query and date without private identifiers.
 2. Retrieve permitted versions only. Record rights for storage, indexing, excerpts and redistribution separately. If unclear retain allowed metadata and a locator only. Do not bypass access controls.
 3. Extract text and tables with page, section, row and checksum. Flag OCR ambiguity. Filter for actual input, process and endpoint relevance.

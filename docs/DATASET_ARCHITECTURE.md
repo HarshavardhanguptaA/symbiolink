@@ -7,6 +7,7 @@ Use immutable Firestore documents under releases/{version}/{entity}/{id}. A mani
 |Catalog|Family → Grade → contextual Composition and Property. Process → ProcessRequirement and WasteClass. Index by family, designation and method.|
 |Recovery|WasteClass + Family → Pathway → ordered Method references with TransformationRequirement → Recovered → Application and ApplicationRequirement. Look up by classification and family.|
 |Support|Rule binds a requirement to Evidence → Publication and measured Property. Maintain reverse dependency lists for retractions.|
+|Public observations|Historical manufacturer-reported aggregates with period, metric, units and source locator. Stored offline for analysis. See the [injection molding dataset](../data/public_observations/README.md).|
 |Private organizations|organizations/{org}/{entity}/{id} stores Industry, Product, Capability, Waste, Demand and sensitive measurements. Contaminant catalog is shared, lot readings are private.|
 |Exchange|Publish a separate expiring grant projection keyed by opaque demand ID. Filter by family and region before checking limits.|
 |Decisions|Private Recommendation → Validation → Feedback with frozen request, grant revision and algorithm reference. Append new revisions.|

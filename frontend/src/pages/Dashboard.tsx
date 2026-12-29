@@ -1,207 +1,125 @@
+import { ArrowRight, ArrowUpRight, Box, CheckCircle2, Factory, Layers, Recycle, Target } from "lucide-react";
 import { Link } from "react-router-dom";
+import { MetricCard } from "../components/workspace/WorkspaceUI";
 import { useProfile } from "../context/ProfileContext";
-import { classifyMaterialScope } from "../utils/materialScope";
-import {
-  MetricCard,
-  StatusIndicator,
-  WorkspacePageHeader,
-} from "../components/workspace/WorkspaceUI";
+
+const number = new Intl.NumberFormat();
 
 export function Dashboard() {
   const { profile } = useProfile();
-
-  const totalWasteKg = profile.waste_streams.reduce(
-    (sum, w) => sum + (Number(w.quantity) || 0),
-    0,
-  );
-  const supportedStreams = profile.waste_streams.filter(
-    (w) => classifyMaterialScope(w.material).supported,
-  ).length;
-  const unsupportedStreams = profile.waste_streams.length - supportedStreams;
-
-  const completedSections = [
-    Boolean(profile.company_name && profile.location && profile.industry_sector),
-    profile.products.length > 0,
-    profile.raw_materials.length > 0,
-    profile.mappings.length > 0,
-    profile.waste_streams.length > 0,
-    profile.material_demands.length > 0,
-  ].filter(Boolean).length;
-
-  const isDemo = profile.company_name === "Kovai Polymer Systems";
-
-  const missingNotices: Array<{ label: string; to: string }> = [];
-  if (!profile.company_name || !profile.industry_sector) {
-    missingNotices.push({
-      label: "Complete facility name and industry sector",
-      to: "/app/industry-profile",
-    });
-  }
-  if (profile.waste_streams.length === 0) {
-    missingNotices.push({
-      label: "Record at least one waste stream for compatibility analysis",
-      to: "/app/waste-streams",
-    });
-  }
-  if (profile.products.length === 0) {
-    missingNotices.push({
-      label: "Add products and manufacturing processes",
-      to: "/app/products",
-    });
-  }
-  if (profile.material_demands.length === 0) {
-    missingNotices.push({
-      label: "Document incoming material demands (optional)",
-      to: "/app/material-demands",
-    });
-  }
+  const streams = profile.waste_streams;
+  const monthlyWaste = streams.reduce((sum, stream) => sum + (Number(stream.quantity) || 0), 0);
+  const sections = [
+    { name: "Facility details", to: "/app/industry-profile", complete: Boolean(profile.company_name && profile.location && profile.industry_sector) },
+    { name: "Products & processes", to: "/app/products", complete: profile.products.length > 0 },
+    { name: "Raw materials", to: "/app/materials", complete: profile.raw_materials.length > 0 },
+    { name: "Product–material mapping", to: "/onboarding", complete: profile.mappings.length > 0 },
+    { name: "Waste streams", to: "/app/waste-streams", complete: streams.length > 0 },
+    { name: "Material demands", to: "/app/material-demands", complete: profile.material_demands.length > 0 },
+  ];
+  const complete = sections.filter((section) => section.complete).length;
+  const next = sections.find((section) => !section.complete);
+  const facilityContext = [profile.industry_sector, profile.location].filter(Boolean).join(" · ");
 
   return (
-    <div className="space-y-6">
-      <WorkspacePageHeader
-        section="Overview"
-        title={profile.company_name || "Industry Dashboard"}
-        description={
-          [profile.industry_sector, profile.location]
-            .filter(Boolean)
-            .join(" · ") ||
-          "Complete onboarding or update your industry profile to begin evaluating material recovery."
-        }
-        actions={
-          <>
-            {isDemo && <StatusIndicator tone="demo">Demo Profile</StatusIndicator>}
-            <Link to="/app/ai-matching" className="ws-btn ws-btn--primary">
-              Analyse recovery opportunities
+    <div className="ws-dashboard">
+      <header className="ws-dashboard-hero">
+        <div className="ws-dashboard-hero__art" aria-hidden="true">
+          <img src="/artwork/homepage-recycling-loop.webp" width={1254} height={1254} alt="" />
+        </div>
+        <div className="ws-dashboard-hero__content">
+          <span className="ws-dashboard-hero__eyebrow">Facility overview</span>
+          <h1>{profile.company_name || "Industry dashboard"}</h1>
+          <p>{facilityContext || "Set up your facility and start tracking material recovery."}</p>
+          <div className="ws-dashboard-hero__actions">
+            <Link
+              className="ws-btn ws-dashboard-hero__primary"
+              to={streams.length ? "/app/ai-matching" : "/app/waste-streams"}
+            >
+              {streams.length ? "Analyse waste streams" : "Record waste stream"}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <Link to="/onboarding" className="ws-btn ws-btn--secondary">
-              {completedSections > 0 ? "Edit in onboarding" : "Start onboarding"}
+            <Link className="ws-btn ws-dashboard-hero__secondary" to="/onboarding">
+              {complete ? "Edit facility profile" : "Start onboarding"}
             </Link>
-          </>
-        }
-      />
+          </div>
+        </div>
+      </header>
 
-      {/* Real Facility Metrics */}
-      <div className="ws-metric-grid">
-        <MetricCard
-          label="Products & processes"
-          value={profile.products.length}
-          sublabel="Registered facility products"
-          to="/app/products"
-        />
-        <MetricCard
-          label="Raw materials"
-          value={profile.raw_materials.length}
-          sublabel="Inventory records"
-          to="/app/materials"
-        />
-        <MetricCard
-          label="Waste streams"
-          value={profile.waste_streams.length}
-          sublabel={`${totalWasteKg} kg/month recorded`}
-          to="/app/waste-streams"
-          accent
-        />
-        <MetricCard
-          label="Material demands"
-          value={profile.material_demands.length}
-          sublabel="Incoming feedstock specs"
-          to="/app/material-demands"
-        />
-        <MetricCard
-          label="Profile coverage"
-          value={`${completedSections} / 6`}
-          sublabel="Onboarding sections"
-          to="/onboarding"
-        />
-      </div>
-
-      {/* Quick Actions */}
-      <section className="ws-panel space-y-3">
-        <h2 className="text-base font-bold">Quick Actions</h2>
-        <div className="flex flex-wrap gap-2.5">
-          <Link to="/app/products" className="ws-btn ws-btn--secondary">
-            + Add product
-          </Link>
-          <Link to="/app/materials" className="ws-btn ws-btn--secondary">
-            + Add raw material
-          </Link>
-          <Link to="/app/waste-streams" className="ws-btn ws-btn--secondary">
-            + Record waste stream
-          </Link>
-          <Link to="/app/material-demands" className="ws-btn ws-btn--secondary">
-            + Add material demand
-          </Link>
-          <Link to="/app/marketplace" className="ws-btn ws-btn--secondary">
-            Browse marketplace
-          </Link>
+      <section className="ws-dashboard-section" aria-labelledby="facility-snapshot">
+        <h2 id="facility-snapshot">Facility snapshot</h2>
+        <div className="ws-metric-grid">
+          <MetricCard
+            icon={<Recycle size={19} />}
+            label="Waste streams"
+            value={streams.length}
+            sublabel={`${number.format(monthlyWaste)} kg/month recorded`}
+            to="/app/waste-streams"
+            accent
+          />
+          <MetricCard icon={<Box size={19} />} label="Products & processes" value={profile.products.length} to="/app/products" />
+          <MetricCard icon={<Layers size={19} />} label="Raw materials" value={profile.raw_materials.length} to="/app/materials" />
+          <MetricCard icon={<Target size={19} />} label="Material demands" value={profile.material_demands.length} to="/app/material-demands" />
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Facility Summary */}
-        <section className="ws-panel space-y-3">
-          <span className="ws-kicker">Facility Summary</span>
-          <h2 className="text-base font-bold">Operational Baseline</h2>
-          <dl className="grid grid-cols-2 gap-y-3 gap-x-4 text-sm">
-            <div>
-              <dt className="ws-field__label">Company Size</dt>
-              <dd className="font-medium mt-0.5">
-                {profile.company_size || "Unspecified"}
-              </dd>
-            </div>
-            <div>
-              <dt className="ws-field__label">Monthly Capacity</dt>
-              <dd className="font-medium mt-0.5">
-                {profile.production_capacity > 0
-                  ? `${profile.production_capacity} ${profile.production_unit}`
-                  : "Unspecified"}
-              </dd>
-            </div>
-            <div>
-              <dt className="ws-field__label">Supported Polymer Lots</dt>
-              <dd className="font-medium mt-0.5">
-                {supportedStreams} of {profile.waste_streams.length}
-              </dd>
-            </div>
-            <div>
-              <dt className="ws-field__label">Outside Pilot Scope</dt>
-              <dd className="font-medium mt-0.5">{unsupportedStreams}</dd>
-            </div>
-          </dl>
-        </section>
-
-        {/* Actionable Missing-Data Notices */}
-        <section className="ws-panel space-y-3">
-          <span className="ws-kicker">Data Readiness</span>
-          <h2 className="text-base font-bold">Missing-Information Notices</h2>
-          {missingNotices.length === 0 ? (
-            <p className="text-sm text-secondary">
-              Core profile sections are populated. Proceed to{" "}
-              <Link to="/app/ai-matching" className="text-brand font-semibold hover:underline">
-                AI Matching
-              </Link>{" "}
-              to evaluate individual waste streams.
-            </p>
-          ) : (
-            <ul className="space-y-2 text-sm">
-              {missingNotices.map((n) => (
-                <li
-                  key={n.label}
-                  className="flex items-center justify-between gap-2 p-2.5 rounded border border-border bg-background"
-                >
-                  <span>{n.label}</span>
-                  <Link
-                    to={n.to}
-                    className="text-brand font-semibold text-xs shrink-0 hover:underline"
-                  >
-                    Complete →
-                  </Link>
+      <div className="ws-dashboard-grid">
+        <section className="ws-panel ws-dashboard-panel" aria-labelledby="recorded-streams">
+          <header className="ws-dashboard-panel__head">
+            <h2 id="recorded-streams">Recorded waste streams</h2>
+            <Link to="/app/waste-streams" className="ws-dashboard-link">
+              View all <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </header>
+          {streams.length ? (
+            <ul className="ws-stream-list">
+              {streams.slice(0, 4).map((stream) => (
+                <li key={stream.id}>
+                  <span className="ws-stream-list__material">{stream.material || "—"}</span>
+                  <div className="ws-stream-list__details">
+                    <strong>{stream.name || "Unnamed stream"}</strong>
+                    {stream.source_process && <span>{stream.source_process}</span>}
+                  </div>
+                  <span className="ws-stream-list__quantity">{number.format(Number(stream.quantity) || 0)} <small>kg/mo</small></span>
                 </li>
               ))}
             </ul>
+          ) : (
+            <p className="ws-dashboard-note">Recorded streams will appear here with their source process and monthly volume.</p>
           )}
+          <Link className="ws-dashboard-link ws-dashboard-panel__footer" to="/app/scientific-evidence/review">
+            Review paper findings <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="ws-panel ws-dashboard-panel" aria-labelledby="profile-progress">
+          <header className="ws-dashboard-panel__head">
+            <h2 id="profile-progress">Profile readiness</h2>
+            <span className="ws-dashboard-progress__value">{complete} / {sections.length}</span>
+          </header>
+          <progress className="ws-dashboard-progress" value={complete} max={sections.length} aria-label="Completed profile sections" />
+          <ul className="ws-readiness-list">
+            {sections.map((section) => (
+              <li key={section.name}>
+                <Link to={section.to}>
+                  {section.complete ? <CheckCircle2 size={16} aria-hidden="true" /> : <span className="ws-readiness-list__empty" aria-hidden="true" />}
+                  <span>{section.name}</span>
+                  <span className="sr-only">{section.complete ? "Complete" : "Incomplete"}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {next && <Link className="ws-dashboard-link ws-dashboard-panel__footer" to={next.to}>Complete {next.name.toLowerCase()} <ArrowRight size={15} aria-hidden="true" /></Link>}
         </section>
       </div>
+
+      {(profile.company_size || profile.production_capacity > 0) && (
+        <dl className="ws-panel ws-dashboard-facility">
+          <div className="ws-dashboard-facility__icon"><Factory size={19} aria-hidden="true" /></div>
+          {profile.company_size && <div><dt>Company size</dt><dd>{profile.company_size}</dd></div>}
+          {profile.production_capacity > 0 && <div><dt>Monthly capacity</dt><dd>{number.format(profile.production_capacity)} {profile.production_unit}</dd></div>}
+        </dl>
+      )}
     </div>
   );
 }
