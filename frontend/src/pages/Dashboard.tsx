@@ -64,7 +64,7 @@ export function Dashboard() {
       </section>
 
       <div className="ws-dashboard-grid">
-        <section className="ws-panel ws-dashboard-panel" aria-labelledby="recorded-streams">
+        <section className="ws-dashboard-panel" aria-labelledby="recorded-streams">
           <header className="ws-dashboard-panel__head">
             <h2 id="recorded-streams">Recorded waste streams</h2>
             <Link to="/app/waste-streams" className="ws-dashboard-link">
@@ -92,7 +92,7 @@ export function Dashboard() {
           </Link>
         </section>
 
-        <section className="ws-panel ws-dashboard-panel" aria-labelledby="profile-progress">
+        <section className="ws-dashboard-panel" aria-labelledby="profile-progress">
           <header className="ws-dashboard-panel__head">
             <h2 id="profile-progress">Profile readiness</h2>
             <span className="ws-dashboard-progress__value">{complete} / {sections.length}</span>
@@ -114,7 +114,7 @@ export function Dashboard() {
       </div>
 
       {(profile.company_size || profile.production_capacity > 0) && (
-        <dl className="ws-panel ws-dashboard-facility">
+        <dl className="ws-dashboard-facility">
           <div className="ws-dashboard-facility__icon"><Factory size={19} aria-hidden="true" /></div>
           {profile.company_size && <div><dt>Company size</dt><dd>{profile.company_size}</dd></div>}
           {profile.production_capacity > 0 && <div><dt>Monthly capacity</dt><dd>{number.format(profile.production_capacity)} {profile.production_unit}</dd></div>}

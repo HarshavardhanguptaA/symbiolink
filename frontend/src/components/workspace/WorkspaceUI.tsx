@@ -66,9 +66,9 @@ export function MetricCard({
     <div className={`ws-metric ${accent ? "ws-metric--accent" : ""}`}>
       <div className="ws-metric__top">
         <span className="ws-metric__icon" aria-hidden="true">{icon}</span>
+        <strong className="ws-metric__value">{value}</strong>
         {to && <ArrowUpRight className="ws-metric__arrow" size={16} aria-hidden="true" />}
       </div>
-      <strong className="ws-metric__value">{value}</strong>
       <span className="ws-metric__label">{label}</span>
       {sublabel && <span className="ws-metric__sub">{sublabel}</span>}
     </div>
